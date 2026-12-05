@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and adjust. terraform.tfvars is git-ignored.
+
+# Confirm the region before running apply.
+location = "eastus"
+
+# Must be globally unique across Azure. Change it if plan reports the name is taken.
+acr_name = "acrtechgenixmarketing"
+
+# The bootstrap hello-world image listens on port 80.
+# Switch to 3000 once the Next.js image is deployed.
+target_port = 80
