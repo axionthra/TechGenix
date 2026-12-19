@@ -1,0 +1,31 @@
+# Terraform state, settings, plans and logs
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+infra/plan.txt
+infra/apply.txt
+
+# Personal documents and Office lock files
+*.docx
+~$*
+
+# Screenshots
+/shots/
+
+# Installed Claude skills and tool folders
+/.agents/
+/.claude/
+/.impeccable/
+/.taste-skill/
+/skills-lock.json
+
+# Local notes
+/arize agent traceability/
+
+# Local environment files
+.env
+.env.*
