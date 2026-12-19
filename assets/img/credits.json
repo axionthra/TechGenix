@@ -1,0 +1,34 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f89462485.webp",
+   "files": [
+    "photo-f89462485-500.webp",
+    "photo-f89462485-960.webp",
+    "photo-f89462485.webp"
+   ],
+   "id": "f89462485",
+   "alt": "Hohenems-Grass-automatically high bay warehouse-01ASD",
+   "by": "Asurnipal",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hohenems-Grass-automatically_high_bay_warehouse-01ASD.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f25407621-960.webp",
+   "files": [
+    "photo-f25407621-500.webp",
+    "photo-f25407621-960.webp"
+   ],
+   "id": "f25407621",
+   "alt": "Wollschläger Hochregal",
+   "by": "Wollschläger Gruppe",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wollschl%C3%A4ger_Hochregal.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

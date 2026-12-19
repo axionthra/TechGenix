@@ -1,0 +1,17 @@
+TechGenix Solutions - colours sampled from brand/logo.png
+
+Navy (wordmark "TECHGENIX", tagline)   #07122B
+Royal blue (mark, gradient start)      #1B2F97
+Teal (mark, gradient end; X stroke)    #14B0AB
+Mid teal (gradient middle)             #1496AA
+Slate grey ("SOLUTIONS")               #6A7B8C
+Ground                                 #FFFFFF
+
+Mark gradient: #1B2F97 (bottom-left) -> #1496AA -> #14B0AB (top-right)
+
+Page roles:
+  bg      #FFFFFF
+  ink     #07122B
+  accent  #1B2F97
+  second  #14B0AB
+  muted   #6A7B8C
