@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--blue:#105acb;--ink:#102949;--line:#cfdfed}
+body{margin:0;font:1rem/1.55 'IBM Plex Sans',Arial,sans-serif;color:var(--ink)}
+.wrap{width:min(89%,1240px);margin:auto}
+.bar,nav,.brand,.hero{display:flex;align-items:center}
+.bar{gap:2rem;justify-content:space-between;padding-block:1.15rem}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:1.52rem;font-weight:700;gap:.55rem;letter-spacing:-.05em}
+nav{gap:clamp(1rem,3vw,3rem);font-weight:500}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.button{display:inline-block;padding:.82rem 1.38rem;background:var(--blue);border-radius:8px;color:white;font-weight:600;white-space:nowrap}
+.button:hover{background:#0949a4;color:white;text-decoration:none}
+.sky{background:linear-gradient(110deg,#f8fcff,#e2f3ff);border-bottom:1px solid var(--line)}
+.hero{padding-block:clamp(3rem,5.5vw,6rem)}
+.hero>div{width:53%}
+.map{width:52%;height:auto;margin-left:-4%}
+.label{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:.8rem;margin:0}
+.label:before{content:'';width:32px;height:3px;background:#07aaa8}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.09;font-weight:600;margin:0}
+h1{font-size:clamp(2.4rem,4.25vw,3.68rem);margin-top:1.1rem}
+h1 span{color:var(--blue)}
+.lead{font-size:clamp(1.1rem,1.45vw,1.28rem);max-width:34rem;margin:1.45rem 0 1.9rem}
+p,li{color:#435972}
+.industries{padding-block:4rem 5rem}
+h2{font-size:clamp(2rem,3vw,2.7rem)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.5rem}
+article{padding:1.6rem 2rem 1rem 0;border-top:3px solid var(--blue);scroll-margin-top:2rem;display:flex;flex-direction:column;align-items:start}
+article+article{padding-left:2rem;border-left:1px solid var(--line)}
+article:nth-child(2){--blue:#007c78}
+article:last-child{--blue:#464fa8;padding-right:0}
+article svg{width:36px;stroke:var(--blue);stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h3{font-size:1.85rem;margin-top:1rem}
+summary,article a{font-weight:600;cursor:pointer}
+details{margin-bottom:1.5rem}
+ul{padding-left:1.3rem}
+article a{margin-top:auto;color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.contact{background:var(--ink);color:white;padding-block:2.7rem}
+.contact p{color:#d1e6ff;margin:1rem 0 0}
+.contact .button{background:white;color:var(--ink)}
+footer.bar{justify-content:start;padding-block:2rem;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:900px){
+header .bar{flex-wrap:wrap;gap:1rem}
+nav{order:3;justify-content:space-between;width:100%}
+.grid{grid-template-columns:1fr;gap:1.5rem}
+article,article+article{border-left:none;padding-inline:0}
+.hero{flex-direction:column}
+.hero>div{width:100%}
+.map{width:min(100%,540px);margin:1rem auto -1.5rem}
+h1{font-size:clamp(2.1rem,7.2vw,3.7rem)}
+.contact .bar{align-items:start;flex-direction:column}
+}
+@media(max-width:530px){
+.wrap{width:91%}
+nav,footer.bar{font-size:.875rem;gap:.45rem}
+footer span{width:100%}
+footer a{margin-right:.7rem}
+.brand{font-size:1.22rem;gap:.35rem}
+header .button{font-size:.875rem;padding:.65rem .85rem}
+.industries{padding-block:2.5rem}
+}
+main{outline:none;min-height:70vh}
+.stack{display:flex;flex-wrap:wrap;gap:1rem 3rem;background:#eef7ff;padding:1.5rem;margin-top:2rem;border-radius:10px}
+article strong{margin-top:auto;color:var(--blue);font-weight:600}
+.intro{padding-block:clamp(3rem,6vw,6rem)}
+.intro .lead{max-width:48rem;margin-bottom:0}
+.entries{padding-block:1rem 4rem}
+.entry{display:grid;grid-template-columns:35% 1fr;gap:5%;padding:2.2rem 0;border-bottom:1px solid var(--line)}
+.entry h2{font-size:clamp(1.45rem,2.2vw,2rem)}
+.entry p{margin:0 0 .8rem;font-size:1.1rem;max-width:65ch}
+.entry a{font-weight:600;color:var(--blue)}
+.entry:target h2{color:var(--blue)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){.entry{grid-template-columns:1fr;gap:1rem}.stack{gap:.5rem}}
