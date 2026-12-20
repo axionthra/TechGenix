@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechGenix Solutions: healthcare data exchange software and supply chain implementation</title>
+<meta name="description" content="TechGenix Solutions builds Axionethra, which moves HL7 v2, X12 EDI and FHIR R4 data between healthcare systems, and implements Manhattan Active and Blue Yonder for retailers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TechGenix Solutions: healthcare data exchange software and supply chain implementation">
+<meta property="og:description" content="Axionethra moves HL7 v2, X12 EDI and FHIR R4 data between healthcare systems. TechGenix also implements Manhattan Active and Blue Yonder.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-mark.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://www.tech-genix.us/solutions.html"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f2f5f8; --p-ink: #07122b; --p-muted: #596a7c;
+  --p-accent: #1b2f97; --p-accent-ink: #ffffff; --p-action: #1b2f97; --p-action-ink: #ffffff;
+  --p-inv-bg: #07122b; --p-inv-surface: #142038; --p-inv-ink: #ffffff; --p-inv-muted: #959ca9;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #07122b; --p-inv-action: #ffffff; --p-inv-action-ink: #07122b;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<style>
+  /* the client's logo mark beside the name */
+  .nav__logo img { width: 28px; height: 28px; margin-right: var(--s-2); }
+  .footer .nav__logo img { background: #fff; border-radius: 6px; padding: 2px; }
+
+  /* inside the hero's window: the Axionethra AI exception review */
+  .hw { background: #fff; color: var(--p-ink); border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 30px 70px -30px rgb(0 0 0 / .28); }
+  .hw__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(7 18 43 / .08); font-size: 13px; color: var(--p-muted); }
+  .hw__bar b { color: var(--p-ink); font-weight: 500; }
+  .hw__bar .sp { flex: 1; }
+  .hw__dots { display: flex; gap: 6px; } .hw__dots i { width: 10px; height: 10px; border-radius: 50%; background: #dfe4ea; }
+  .hw__body { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 420px; }
+  .hw__list { border-right: 1px solid rgb(7 18 43 / .08); padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .hw__q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: var(--p-surface); display: flex; align-items: center; padding: 0 10px; color: var(--p-muted); font-size: 13px; }
+  .hw__t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+  .hw__t.is-on { background: var(--p-surface); }
+  .hw__t b { font-weight: 500; } .hw__t time { color: var(--p-muted); }
+  .hw__t span { grid-column: 1 / -1; color: var(--p-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hw__chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; }
+  .hw__msg { max-width: 86%; padding: 10px 14px; border-radius: 16px; background: var(--p-surface); line-height: 1.45; border-bottom-left-radius: 6px; }
+  .hw__msg--me { justify-self: end; background: var(--p-ink); color: #fff; border-radius: 16px; border-bottom-right-radius: 6px; }
+  .hw__msg small { margin-left: 8px; font-size: 13px; color: var(--p-muted); white-space: nowrap; }
+  .hw__tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--p-muted); }
+  .hw__tool::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+  .hw__acts { display: flex; gap: 8px; }
+  .hw__acts span { height: 30px; padding: 0 12px; border-radius: var(--r-btn); display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: var(--p-action); color: #fff; }
+  .hw__acts span + span { background: var(--p-surface); color: var(--p-ink); }
+  @media (max-width: 639px) {
+    .hw__body { grid-template-columns: minmax(0, 1fr); } .hw__list, .hw__tool, .hw__msg small, .hw__bar .sp ~ span { display: none; }
+    .hw__chat { font-size: 13px; padding: 12px 14px; }
+  }
+
+  /* app-frame (sections-library.md): one app window across the wrap */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* one panel height per card group; the phone wraps the long HL7 lines */
+  .hero--centred .hero__lead { color: var(--ink); }
+  .close__word { line-height: 1.08; }
+  #products .panel, #operations .panel { --p-h: 400px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #products, #operations { --h: 2; } #operations .panel { --p-h: 330px; } }
+  @media (max-width: 639px) {
+    #products .panel { --p-h: 565px; } #operations .panel { --p-h: 250px; }
+    #services .frame--photo { max-height: 640px; } #services .rows > li { padding-block: var(--s-5); }
+    #products .ui-code__ln { white-space: pre-wrap; word-break: break-all; }
+    #products .ui-code__tab + .ui-code__tab, #products .ui-code__chip { display: none; }
+  }
+</style>
+<link rel="stylesheet" href="assets/navigation.css"></head>
+<body>
+<!-- type: software (page type software, site-kind software)
+     deal: hero centred, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band (#services), buttons tonal,
+           mark: the client's own logo (dealt stack not used), ground sky (dealt sand dealt again: it clashes with the logo's navy and teal),
+           palette: the client's logo colours through start.mjs brand (navy ink, royal blue action, white ground), type plex
+     effect: fluted-glass in the hero's frame
+     moments: word-highlight (#statement, the test figure), iris-opens (#services, the change from software to services) -->
+
+<header class="tg"><div class="tgbar"><a class="tgbrand" href="index.html#home" aria-label="TechGenix home"><img src="logo-mark.png" width="32" height="32" alt="">TechGenix</a><button class="tgl" aria-expanded="false" aria-controls="tgmenu">Menu</button><nav id="tgmenu" aria-label="Main">
+<div class="tgitem"><a data-page="home" href="index.html#home">Home</a></div>
+<div class="tgitem"><a data-page="about-us" href="index.html#about-us">About Us</a></div>
+<div class="tgitem"><a data-page="solutions" href="index.html#solutions">Solutions</a><button type="button" aria-expanded="false" aria-label="Toggle Solutions links" aria-controls="menu-solutions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<div class="tgsub" id="menu-solutions"><div class="tginfo"><strong>Solutions</strong><p>See how we connect healthcare data, retail orders and shipments.</p><a href="index.html#solutions">Explore Solutions →</a></div><div class="tglist"><a href="index.html#health-data">Healthcare data exchange</a><a href="index.html#claims">Claims and payments</a><a href="index.html#commerce">Omnichannel retail</a><a href="index.html#logistics">Warehouse and transportation</a><a href="index.html#planning">Retail planning</a></div></div></div>
+<div class="tgitem"><a data-page="our-services" href="index.html#our-services">Services</a><button type="button" aria-expanded="false" aria-label="Toggle Services links" aria-controls="menu-our-services"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<div class="tgsub" id="menu-our-services"><div class="tginfo"><strong>Services</strong><p>Find integration and implementation services for the systems you use.</p><a href="index.html#our-services">Explore Services →</a></div><div class="tglist"><a href="index.html#interfaces">Healthcare interface integration</a><a href="index.html#azure">Azure integration</a><a href="index.html#manhattan">Manhattan Active implementation</a><a href="index.html#blue-yonder">Blue Yonder implementation</a></div></div></div>
+<div class="tgitem"><a data-page="our-products" href="index.html#our-products">Products</a><button type="button" aria-expanded="false" aria-label="Toggle Products links" aria-controls="menu-our-products"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<div class="tgsub" id="menu-our-products"><div class="tginfo"><strong>Products</strong><p>Explore the five Axionethra products for healthcare teams.</p><a href="index.html#our-products">Explore Products →</a></div><div class="tglist"><a href="index.html#gateway">Gateway</a><a href="index.html#exchange">Integration & Exchange</a><a href="index.html#monitor">Operations & Monitoring</a><a href="index.html#revenue">Revenue Intelligence</a><a href="index.html#ai">Axionethra AI</a></div></div></div>
+<div class="tgitem"><a data-page="our-platform" href="index.html#our-platform">Platform</a><button type="button" aria-expanded="false" aria-label="Toggle Platform links" aria-controls="menu-our-platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<div class="tgsub" id="menu-our-platform"><div class="tginfo"><strong>Platform</strong><p>Follow a message from your network to the cloud.</p><a href="index.html#our-platform">Explore Platform →</a></div><div class="tglist"><a href="index.html#intake">01   Receive and validate</a><a href="index.html#routing">02   Deliver and route</a><a href="index.html#review">03   Trace and resolve</a></div></div></div>
+<div class="tgitem"><a data-page="who-we-serve" href="index.html#who-we-serve">Who We Serve</a><button type="button" aria-expanded="false" aria-label="Toggle Who We Serve links" aria-controls="menu-who-we-serve"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<div class="tgsub" id="menu-who-we-serve"><div class="tginfo"><strong>Who We Serve</strong><p>Find products and services for your industry and team.</p><a href="index.html#who-we-serve">Explore Who We Serve →</a></div><div class="tglist"><a href="index.html#hospitals">Hospitals and health systems</a><a href="index.html#labs">Laboratories and health tech vendors</a><a href="index.html#billing">Revenue cycle teams</a><a href="index.html#retailers">Retailers and store teams</a><a href="index.html#distribution">Distributors and logistics teams</a></div></div></div>
+</nav><a class="tgcta" href="solutions.html#demo">Book a demo</a></div></header>
+
+<main id="top">
+  <!-- HERO centred: the Axionethra AI exception review rising out of the lit frame.
+       CLIENT SLOT: replace the drawn window with a real Axionethra screen when supplied. -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#products"><span>Axionethra by TechGenix</span><span class="muted">See the five products</span></a>
+        <h1 id="hero-h">Healthcare data exchange software</h1>
+        <p class="hero__lead">Axionethra moves HL7 v2, X12 EDI and FHIR R4 data between hospitals, labs and health tech vendors, with every message tracked.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#demo">Book a demo</a><a class="btn btn--secondary" href="#platform">See the platform</a></div>
+      </div>
+      <div class="hero__window" data-fx="fluted-glass" data-fx-seed="7" role="img" aria-label="Axionethra AI explaining why 14 lab results were held overnight and offering a retry for approval">
+        <div class="ly-piece hw" aria-hidden="true">
+          <div class="hw__bar"><span class="hw__dots"><i></i><i></i><i></i></span><span><b>Axionethra AI</b> · Exceptions</span><span class="sp"></span><span>Gateway · Northside lab</span></div>
+          <div class="hw__body">
+            <div class="hw__list">
+              <div class="hw__q">Search exceptions</div>
+              <div class="hw__t is-on"><b>14 results held</b><time>02:14</time><span>ORU^R01 · sender LAB-02</span></div>
+              <div class="hw__t"><b>Remittance unmatched</b><time>01:40</time><span>835 · 3 payments</span></div>
+              <div class="hw__t"><b>Retry delivered</b><time>00:52</time><span>ADT^A08 · Admissions</span></div>
+            </div>
+            <div class="hw__chat" data-ly-steps="900">
+              <div class="hw__msg hw__msg--me">Why were 14 lab results held overnight?</div>
+              <div class="hw__tool" data-step>Reading 14 ORU^R01 messages and their evidence</div>
+              <div class="hw__msg" data-step>All 14 came from LAB-02 with an empty MSH-9, so validation held them in the outbox. Nothing was lost. Retry them once the sender is corrected.<small>Draft · 3 records</small></div>
+              <div class="hw__acts" data-step><span>Approve retry</span><span>Open evidence</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- APP-FRAME: Operations & Monitoring, the message list beside one message's run.
+       CLIENT SLOT: real Axionethra message tracking screen. -->
+  <section class="section" id="platform" aria-labelledby="platform-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="platform-h">A platform that tracks every message</h2>
+        <p class="span-6 start-7 t-lead">Axionethra receives a message, validates it, maps it to FHIR R4 and delivers it. Each step leaves evidence you can inspect, retry or hand to a person. <a class="link" href="#products">See the five products</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Axionethra message tracking: a list of healthcare messages beside one lab result moving through intake, validation, transformation, FHIR checks and delivery" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Received" data-work="Routing" data-done="Delivered">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Messages <i>/</i> <b>Today</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Today<em>1,204</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Retrying<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Held<em>14</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Delivered</span>
+                <span class="ui-win__label">Types</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>HL7</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>X12</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Source</span><span>Message</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LB</span><span class="ui-win__who">Northside lab</span><span class="ui-win__sub">ORU^R01 · result 88213</span><span class="ui-win__st" data-st>Received</span><span class="ui-win__age">1m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AD</span><span class="ui-win__who">Admissions</span><span class="ui-win__sub">ADT^A01 · admit</span><span class="ui-win__st" data-st>Received</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">BL</span><span class="ui-win__who">Billing</span><span class="ui-win__sub">837 · 42 claims</span><span class="ui-win__st" data-st>Received</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">LB</span><span class="ui-win__who">LAB-02</span><span class="ui-win__sub">ORU^R01 · MSH-9 empty</span><span class="ui-win__st is-you" data-st>Held</span><span class="ui-win__age">6m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SC</span><span class="ui-win__who">Scheduling</span><span class="ui-win__sub">SIU^S12 · new slot</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">7m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">PY</span><span class="ui-win__who">Payer route</span><span class="ui-win__sub">835 · remittance</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">9m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IM</span><span class="ui-win__who">Imaging</span><span class="ui-win__sub">ORM^O01 · order</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">EL</span><span class="ui-win__who">Eligibility</span><span class="ui-win__sub">270 · 18 checks</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">15m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">AD</span><span class="ui-win__who">Admissions</span><span class="ui-win__sub">ADT^A08 · update</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">18m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CH</span><span class="ui-win__who">Charges</span><span class="ui-win__sub">DFT^P03 · 6 charges</span><span class="ui-win__st is-done" data-st>Delivered</span><span class="ui-win__age">21m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+            <div class="ui-pipe__head">
+              <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+              <span class="ui-pipe__repo">Northside lab</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">ORU^R01</code>
+              <span class="ui-pipe__run">88213</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>0:04</span></span>
+              <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Delivered">Running</span>
+            </div>
+            <div class="ui-pipe__commit">
+              <span class="ui-avatar" data-tone="1">LB</span>
+              <span class="ui-pipe__msg">Complete blood count result</span>
+              <code class="ui-pipe__sha">HL7 2.5.1</code>
+              <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Replay">Hold</button>
+            </div>
+            <ol class="ui-pipe__steps">
+              <li class="ui-pipe__step is-done" data-step="intake"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Intake</span></span><code class="ui-pipe__cmd">MLLP over mTLS</code><span class="ui-pipe__time" data-time>0:01</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step is-done" data-step="validate"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Validate</span></span><code class="ui-pipe__cmd">MSH-3, MSH-4, MSH-9</code><span class="ui-pipe__time" data-time>0:01</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step is-run" data-step="transform" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Transform</span></span><code class="ui-pipe__cmd">to canonical JSON</code><span class="ui-pipe__time" data-time="0:02">0:01</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step" data-step="fhir"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">FHIR check</span></span><code class="ui-pipe__cmd">R4 Observation</code><span class="ui-pipe__time" data-time="0:01">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step" data-step="deliver"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Deliver</span></span><code class="ui-pipe__cmd">Azure Service Bus</code><span class="ui-pipe__time" data-time="0:01">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+            </ol>
+            <div class="ui-pipe__log" aria-hidden="true">
+              <span class="ui-pipe__line" data-step="intake"><b>&gt;</b>MLLP frame from LAB-01, 1 message</span>
+              <span class="ui-pipe__line" data-step="intake">mTLS identity matched, sender on allowlist</span>
+              <span class="ui-pipe__line" data-step="intake">written to local outbox</span>
+              <span class="ui-pipe__line" data-step="validate"><b>&gt;</b>MSH-3 LAB-01, MSH-4 NORTHSIDE</span>
+              <span class="ui-pipe__line" data-step="validate">MSH-9 ORU^R01, version 2.5.1</span>
+              <span class="ui-pipe__line" data-step="validate">4 segments, 0 errors</span>
+              <span class="ui-pipe__line is-on" data-step="transform"><b>&gt;</b>parse PID, OBR, OBX</span>
+              <span class="ui-pipe__line is-on" data-step="transform">map OBX-3 WBC to canonical code</span>
+              <span class="ui-pipe__line is-on" data-step="transform">canonical JSON written, 1.8 kB</span>
+              <span class="ui-pipe__line" data-step="fhir"><b>&gt;</b>build Observation and Patient</span>
+              <span class="ui-pipe__line" data-step="fhir">validate against R4 profile</span>
+              <span class="ui-pipe__line" data-step="fhir">2 resources, 0 issues</span>
+              <span class="ui-pipe__line" data-step="deliver"><b>&gt;</b>send to Azure Service Bus</span>
+              <span class="ui-pipe__line" data-step="deliver">accepted by topic results-in</span>
+              <span class="ui-pipe__line" data-step="deliver">evidence record closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO: the five Axionethra products. CLIENT SLOTS: each panel takes the real screen of its product. -->
+  <section class="section" id="products" aria-labelledby="products-h" style="--hm: 2">
+    <div class="wrap">
+        <div class="section-head">
+          <h2 id="products-h">Five Axionethra products, starting at the Gateway</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-8 m-nolift">
+            <h3>Gateway receives data at the source</h3>
+            <p>A Windows service inside the hospital or vendor network takes HL7 v2, X12 EDI, SFTP files and API calls.</p>
+            <div class="panel panel--flush">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:640px;--ay:28px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">HL7</i>result-88213.hl7</span>
+                    <span class="ui-code__tab"><i class="ui-code__lang">JS</i>observation.json</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>3 checks</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln is-mark" data-n="1"><span class="k">MSH</span>|^~\&amp;|<span class="f">LAB-01</span>|<span class="f">NORTHSIDE</span>|AXG|TGX||<span class="f">ORU^R01</span>|<span class="n">88213</span>|P|<span class="n">2.5.1</span></span>
+<span class="ui-code__ln" data-n="2" data-note="Patient matched by MRN."><span class="k">PID</span>|<span class="n">1</span>||<span class="n">48213</span>^^^MRN||TEST^PATIENT</span>
+<span class="ui-code__ln" data-n="3"><span class="k">OBR</span>|<span class="n">1</span>||L-7741|CBC^Complete blood count</span>
+<span class="ui-code__ln" data-n="4" data-note="Result mapped to a FHIR Observation."><span class="k">OBX</span>|<span class="n">1</span>|NM|WBC||<span class="n">6.1</span>|10*3/uL|<span class="n">4.0-11.0</span>|N</span>
+<span class="ui-code__ln" data-n="5"><span class="k">OBX</span>|<span class="n">2</span>|NM|HGB||<span class="n">13.8</span>|g/dL|<span class="n">12.0-16.0</span>|N</span>
+<span class="ui-code__ln" data-n="6"><span class="k">OBX</span>|<span class="n">3</span>|NM|PLT||<span class="n">241</span>|10*3/uL|<span class="n">150-400</span>|N</span>
+<span class="ui-code__ln" data-n="7"><span class="c">end of message, 6 segments</span></span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Sender, facility and message type checked.</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-4 m-nolift">
+            <h3>Integration &amp; Exchange maps it</h3>
+            <p>Parses, normalises and routes across HL7, canonical JSON and FHIR R4.</p>
+            <div class="panel panel--flush">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ay:40px;--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">ADT^A01 from Admissions</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>3 of 5</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Parsed HL7 v2.5.1</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Normalised to canonical JSON</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Mapped to FHIR R4 Patient</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Validated against the profile</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Routed to the partner API</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+    </div>
+  </section>
+
+  <section class="section" id="operations" aria-labelledby="operations-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="operations-h">Operations, revenue and AI products on the same messages</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4 m-nolift">
+          <h3>Operations &amp; Monitoring retries</h3>
+          <p>Message tracking, exception handling and retries in one queue.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">14 messages held<time>now</time></span><span class="ui-note__body">LAB-02 · MSH-9 is empty</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Retry delivered<time>4m</time></span><span class="ui-note__body">ADT^A08 to Azure Service Bus</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">1,204 messages delivered<time>12m</time></span><span class="ui-note__body">Today, evidence kept for each</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <h3>Revenue Intelligence checks claims</h3>
+          <p>Eligibility, claim quality, denials and payment integrity by payer.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-br"><div class="at-corner to-edge" style="--ax:24px;--ay:40px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-from="91" data-to="94" data-suffix="%">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top">
+                    <span class="ui-stat__label">837 claims accepted first pass</span>
+                    <span class="ui-stat__range">Last 14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                  </div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>94%</span>
+                    <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>3 pts</span>
+                    <span class="ui-stat__sub">vs. the 14 days before</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="40.86" width="21.14" height="79.14"/><rect rx="3" x="58.29" y="44.95" width="21.14" height="75.05"/><rect rx="3" x="87.43" y="36.76" width="21.14" height="83.24"/><rect rx="3" x="116.57" y="42.22" width="21.14" height="77.78"/><rect rx="3" x="145.71" y="34.04" width="21.14" height="85.96"/><rect rx="3" x="174.86" y="38.13" width="21.14" height="81.87"/><rect rx="3" x="204.00" y="29.94" width="21.14" height="90.06"/><rect rx="3" x="233.14" y="35.40" width="21.14" height="84.60"/><rect rx="3" x="262.29" y="25.85" width="21.14" height="94.15"/><rect rx="3" x="291.43" y="31.31" width="21.14" height="88.69"/><rect rx="3" x="320.57" y="23.12" width="21.14" height="96.88"/><rect rx="3" x="349.71" y="27.21" width="21.14" height="92.79"/><rect rx="3" x="378.86" y="16.30" width="21.14" height="103.70"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Nov 21</span><span>Nov 28</span><span>Today</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <h3>Axionethra AI asks before it acts</h3>
+          <p>It investigates exceptions and revenue leakage. Write actions need an approval.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">What Axionethra AI may do</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>3 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Investigate exceptions</span><span class="ui-tg__sub">Reads messages and evidence</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Investigate exceptions" tabindex="-1"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Flag revenue leakage</span><span class="ui-tg__sub">Denied and underpaid claims</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Flag revenue leakage" tabindex="-1"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Retry held messages</span><span class="ui-tg__sub">After an approval, with a receipt</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Retry held messages" tabindex="-1"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Change routing rules</span><span class="ui-tg__sub">Always hands over to a person</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Change routing rules" tabindex="-1"><i></i></button>
+                  </li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT: word-highlight, the one figure Axionethra publishes -->
+  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="Engineering tests">
+    <div class="wrap">
+      <p class="t-label">Engineering tests</p>
+      <p class="mo-wh__text">In controlled engineering tests, Axionethra processed more than <strong>10,000</strong> synthetic healthcare messages through intake, delivery, transformation, FHIR validation, routing and recovery. Production readiness is confirmed in each customer deployment.</p>
+    </div>
+  </section>
+
+  <!-- SPLIT with a diagram: how the Gateway connects sources to Azure -->
+  <section class="section" id="flow" aria-labelledby="flow-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="flow-h">Gateway runs inside your network</h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <ul class="rows">
+            <li><span class="rows__name">Known senders only</span><p>mTLS source identity and IP allowlists decide who may send.</p></li>
+            <li><span class="rows__name">Checked on arrival</span><p>MSH-3, MSH-4 and MSH-9 are validated before a message moves on.</p></li>
+            <li><span class="rows__name">Held through outages</span><p>A local durable outbox retries until Azure accepts the message.</p></li>
+            <li><span class="rows__name">Your cloud or ours</span><p>Deliver to Azure Service Bus, Azure Blob Storage or both.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--lit frame--fill span-6 start-7">
+          <div class="dg" data-dg-still data-diagram='{"layout":"bowtie","alt":"HL7 v2 messages, X12 EDI files, SFTP drops and API calls enter the Axionethra Gateway and leave for Azure Service Bus and Azure Blob Storage.","sources":[{"label":"HL7 v2","icon":"ui:activity","sub":"MLLP"},{"label":"X12 EDI","icon":"ui:file-text","sub":"837, 835, 270"},{"label":"SFTP","icon":"ui:folder-up","sub":"Files"},{"label":"REST API","icon":"ui:braces","sub":"Intake"}],"core":{"label":"Gateway","icon":"windows"},"targets":[{"label":"Service Bus","icon":"azure","sub":"Messages"},{"label":"Blob Storage","icon":"azure","sub":"Files"}]}'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="t-lead">What healthcare and retail teams ask before a first call.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Where does the Gateway run?</h3><p>As a Windows service in the hospital's or the vendor's own network. The hospital or the health tech vendor can manage it.</p></div>
+          <div class="faq__item"><h3>Which formats does Axionethra read?</h3><p>HL7 v2 over MLLP and in bulk files, X12 EDI 837, 835 and 270/271, SFTP files, custom data and REST APIs.</p></div>
+          <div class="faq__item"><h3>Where is the data delivered?</h3><p>To Azure Service Bus, Azure Blob Storage or both, in Axionethra's cloud or in yours.</p></div>
+          <div class="faq__item"><h3>What does it cost?</h3><p>Price on request. It depends on the products and the deployment you choose.</p></div>
+          <div class="faq__item"><h3>Do you work on Manhattan and Blue Yonder together?</h3><p>Yes. TechGenix implements either platform and integrates one with the other.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES on the dark band, iris-opens: Manhattan Active and Blue Yonder implementation.
+       CLIENT SLOT: a photograph of a TechGenix project site; the frame holds a stand-in. -->
+  <section class="section ground-inverse" id="services" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Manhattan Active and Blue Yonder implementation services</h2>
+        <p>TechGenix implements and integrates both platforms for retailers and supply chain teams.</p>
+      </div>
+      <div class="grid grid--top fill">
+        <ul class="rows span-5">
+          <li><span class="rows__name">Warehouse management</span><p>Manhattan ActiveWarehouse and Blue Yonder Warehouse Management.</p></li>
+          <li><span class="rows__name">Order management</span><p>Manhattan ActiveOrder and Blue Yonder Order Management.</p></li>
+          <li><span class="rows__name">Stores and point of sale</span><p>Manhattan ActiveStore for checkout, pickup and ship-from-store.</p></li>
+          <li><span class="rows__name">Transportation</span><p>Manhattan ActiveTransportation and Blue Yonder Transportation Management.</p></li>
+          <li><span class="rows__name">Planning</span><p>Manhattan ActivePlanning and Blue Yonder Retail Planning.</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="assets/img/photo-f25407621-960.webp" srcset="assets/img/photo-f25407621-500.webp 500w, assets/img/photo-f25407621-960.webp 960w" sizes="(max-width: 639px) 250vw, (max-width: 1023px) 100vw, 50vw" width="960" height="649" alt="A high-bay warehouse aisle with pallet racking and a reach truck" loading="lazy" decoding="async" style="object-position: 70% 50%" data-source="stand-in" data-subject="warehouse aisle">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO: the booking form (mailto stand-in on .example until the client gives a form address) -->
+  <section class="section" id="demo" aria-labelledby="demo-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-4">
+          <h2 id="demo-h">Book a demo of Axionethra</h2>
+          <p class="t-lead">Tell us which systems you need to connect. An engineer shows Axionethra on messages like yours.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Bring a feed</span><p>Synthetic HL7 or X12 files are enough for a first look.</p></li>
+            <li><span class="rows__name">Ask about your network</span><p>We cover the Gateway install, senders and Azure delivery.</p></li>
+            <li><span class="rows__name">Retail and supply chain</span><p>Use the same form for Manhattan Active or Blue Yonder work.</p></li>
+          </ul>
+        </div>
+        <div class="card span-6 start-7 m-nolift">
+          <form class="form" action="mailto:hello@techgenix.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your demo request is in." novalidate>
+            <div class="field"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
+            <div class="field"><label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @.</p></div>
+            <div class="field field--full"><label for="f-org">Organisation</label>
+              <input id="f-org" name="organisation" type="text" autocomplete="organization" required aria-describedby="f-org-err">
+              <p class="field__error" id="f-org-err" hidden>Write the name of your hospital or company.</p></div>
+            <div class="field field--full"><label for="f-topic">Topic</label>
+              <select id="f-topic" name="topic"><option>Axionethra for healthcare</option><option>Manhattan Active implementation</option><option>Blue Yonder implementation</option></select></div>
+            <div class="field field--full"><label for="f-need">Systems to connect</label>
+              <textarea id="f-need" name="systems" rows="7" aria-describedby="f-need-err"></textarea>
+              <p class="field__error" id="f-need-err" hidden>Write the systems you want to connect.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Book a demo</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">See Axionethra on your own messages</h2><p class="t-lead">A technical walkthrough with the team that builds it.</p></div>
+        <a class="btn btn--primary" href="#demo">Book a demo</a>
+      </div>
+      <p class="close__word" aria-hidden="true">TechGenix</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="index.html#home" aria-label="TechGenix home"><img src="logo-mark.png" alt="" width="28" height="28">TechGenix Solutions</a>
+          <p class="footer__lede">Healthcare data exchange software, and Manhattan Active and Blue Yonder implementation.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Axionethra</h3><ul><li><a href="#platform">Platform</a></li><li><a href="#products">Products</a></li><li><a href="#flow">Gateway</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>TechGenix</h3><ul><li><a href="index.html#our-services">Services</a></li><li><a href="#faq">Questions</a></li><li><a href="index.html#about-us">About Us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Techgenix Solutions LLC &nbsp; Product names and logos are trademarks of their owners.</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="assets/navigation.js"></script></body>
+</html>
