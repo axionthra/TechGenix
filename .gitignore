@@ -26,6 +26,9 @@ infra/apply.txt
 # Local notes
 /arize agent traceability/
 
+# Visual Studio local workspace cache
+/.vs/
+
 # Local environment files
 .env
 .env.*

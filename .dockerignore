@@ -3,10 +3,22 @@
 .impeccable
 .taste-skill
 .git
+.github
+.vs
 infra
 shots
 brand
 deploy
+arize agent traceability
 *.docx
 ~$*
+*.md
+*.tfplan
+*.tfstate
+*.tfstate.*
+.env
+.env.*
 skills-lock.json
+share.jpg
+share-about.jpg
+logo-mark.png

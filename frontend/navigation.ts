@@ -1,0 +1,210 @@
+(() => {
+  // Light / Dark theme switcher (shared across all routes, persisted under axion-theme-v2).
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    const applyTheme = (theme: 'light' | 'dark') => {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(initial);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('axion-theme-v2', next); } catch {}
+    });
+  }
+
+  const header = document.querySelector<HTMLElement>('.tg');
+  const toggle = header?.querySelector<HTMLButtonElement>('.tgl');
+  if (!header || !toggle) return;
+  const menuButtons = [...header.querySelectorAll<HTMLButtonElement>('.tgl, .tgitem > button')];
+  let hoverOpened: HTMLButtonElement | null = null;
+  function close(except?: Element) {
+    for (const button of menuButtons) {
+      if (button !== except) button.setAttribute('aria-expanded', 'false');
+    }
+    if (!except || except !== hoverOpened) hoverOpened = null;
+  }
+  const desktop = matchMedia('(min-width:1151px)');
+  desktop.addEventListener('change', () => close());
+  for (const item of header.querySelectorAll<HTMLElement>('.tgitem')) {
+    const trigger = item.querySelector<HTMLButtonElement>(':scope > button');
+    item.addEventListener('pointerenter', event => {
+      if (!desktop.matches || event.pointerType !== 'mouse' || !trigger) return;
+      close();
+      trigger.setAttribute('aria-expanded', 'true');
+      hoverOpened = trigger;
+    });
+    item.addEventListener('pointerleave', event => {
+      if (desktop.matches && event.pointerType === 'mouse' &&
+          !item.querySelector('.tgsub :focus')) {
+        trigger?.setAttribute('aria-expanded', 'false');
+        if (hoverOpened === trigger) hoverOpened = null;
+      }
+    });
+    item.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !item.contains(event.relatedTarget)) {
+        trigger?.setAttribute('aria-expanded', 'false');
+        if (hoverOpened === trigger) hoverOpened = null;
+      }
+    });
+  }
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('#theme-toggle')) return;
+    const button = event.target.closest<HTMLButtonElement>('.tg .tgl, .tg .tgitem > button');
+    if (!button) {
+      if (event.target.closest('.tgsub')) return;
+      return close();
+    }
+    if (desktop.matches && hoverOpened === button) {
+      hoverOpened = null;
+      return;
+    }
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    close(toggle);
+    button.setAttribute('aria-expanded', String(opening));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = header.querySelector<HTMLButtonElement>('.tgitem > button[aria-expanded=true]');
+    const focusInHeader = header.contains(document.activeElement);
+    if (open) {
+      close(toggle);
+      if (focusInHeader) open.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      if (focusInHeader) toggle.focus();
+    }
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) close();
+  });
+  // Preserve bookmarks from the former hash-based router.
+  const bookmarks: Record<string, string> = {
+    "home": "/",
+    "industries": "/#industries",
+    "industry-heading": "/#industry-heading",
+    "healthcare-heading": "/#healthcare-heading",
+    "retail-heading": "/#retail-heading",
+    "supply-chain-heading": "/#supply-chain-heading",
+    "healthcare": "/healthcare",
+    "retail": "/retail",
+    "supply-chain": "/supply-chain",
+    "about-us": "/about",
+    "software": "/about#software",
+    "implementation": "/about#implementation",
+    "leadership": "/about#leadership",
+    "solutions": "/solutions",
+    "health-data": "/solutions#health-data",
+    "claims": "/solutions#claims",
+    "commerce": "/solutions#commerce",
+    "logistics": "/solutions#logistics",
+    "planning": "/solutions#planning",
+    "our-services": "/services",
+    "interfaces": "/services#interfaces",
+    "azure": "/services#azure",
+    "manhattan": "/services#manhattan",
+    "blue-yonder": "/services#blue-yonder",
+    "our-products": "/products",
+    "gateway": "/products#gateway",
+    "exchange": "/products#exchange",
+    "monitor": "/products#monitor",
+    "revenue": "/products#revenue",
+    "ai": "/products#ai",
+    "our-platform": "/platform",
+    "intake": "/platform#intake",
+    "routing": "/platform#routing",
+    "review": "/platform#review",
+    "who-we-serve": "/who-we-serve",
+    "hospitals": "/who-we-serve#hospitals",
+    "labs": "/who-we-serve#labs",
+    "billing": "/who-we-serve#billing",
+    "retailers": "/who-we-serve#retailers",
+    "distribution": "/who-we-serve#distribution",
+    "top": "/",
+    "platform": "/auralane#platform",
+    "products": "/auralane#products",
+    "operations": "/auralane#operations",
+    "flow": "/auralane#flow",
+    "services": "/auralane#services",
+    "faq": "/auralane#faq",
+    "demo": "/contact",
+    "contact": "/contact"
+  };
+  function migrateBookmark() {
+    const hash = location.hash.slice(1);
+    const destination = location.pathname === '/' && Object.hasOwn(bookmarks, hash)
+      ? bookmarks[hash]
+      : location.pathname === '/auralane' && hash === 'demo' ? '/contact' : null;
+    if (!destination) return;
+    const url = new URL(destination, location.origin);
+    url.search = location.search;
+    if (url.href === location.href) return;
+    if (url.pathname === location.pathname && !url.hash) {
+      history.replaceState(null, '', url.href);
+    } else {
+      location.replace(url.href);
+    }
+  }
+  migrateBookmark();
+  window.addEventListener('hashchange', migrateBookmark);
+
+  // Interactive 6-node AiEngineDiagram (.home-ai-canvas)
+  const aiCanvas = document.querySelector<HTMLElement>('[data-ai-diagram]');
+  if (aiCanvas) {
+    const telemetry = [
+      { paths: [0, 4, 5], text: 'Cloud Compute · resilient server infrastructure & elastic scaling operational' },
+      { paths: [1, 4, 5], text: 'Code & APIs · custom application interfaces & systems integration connected' },
+      { paths: [2, 4, 5], text: 'System active · secure cloud compute, AI processing & analytics operational' },
+      { paths: [0, 1, 2, 4, 5], text: 'AI Engine · core orchestration, inference pipelines & workflow routing active' },
+      { paths: [2, 4], text: 'Security & Trust · mTLS encryption, RBAC & audit governance enforced' },
+      { paths: [2, 5], text: 'Analytics & Metrics · real-time performance telemetry & AI insights streaming' },
+    ];
+    const nodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node]')];
+    const mobileNodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node-mobile]')];
+    const pathEls = [...aiCanvas.querySelectorAll<SVGPathElement>('[data-ai-path]')];
+    const pulseEls = [...aiCanvas.querySelectorAll<SVGPathElement>('[data-ai-pulse]')];
+    const portEls = [...aiCanvas.querySelectorAll<HTMLElement>('[data-ai-port]')];
+    const captionEl = aiCanvas.querySelector<HTMLElement>('[data-ai-caption]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 2;
+    let paused = false;
+    let locked = false;
+
+    const selectNode = (idx: number) => {
+      active = idx % telemetry.length;
+      const spec = telemetry[active];
+      const onSet = new Set(spec.paths);
+      nodes.forEach((n, i) => {
+        const on = i === active;
+        n.classList.toggle('is-active', on);
+        n.setAttribute('aria-pressed', String(on));
+      });
+      mobileNodes.forEach((n, i) => n.classList.toggle('is-active', i === active));
+      for (const p of pathEls) {
+        p.style.opacity = onSet.has(Number(p.dataset.aiPath)) ? '1' : '0';
+      }
+      for (const p of pulseEls) {
+        p.style.opacity = onSet.has(Number(p.dataset.aiPulse)) ? '1' : '0';
+      }
+      for (const pt of portEls) {
+        pt.classList.toggle('is-active', onSet.has(Number(pt.dataset.aiPort)));
+      }
+      if (captionEl) captionEl.textContent = spec.text;
+    };
+
+    nodes.forEach((btn, i) => {
+      btn.addEventListener('click', () => { locked = true; selectNode(i); });
+      btn.addEventListener('mouseenter', () => { if (!locked) selectNode(i); });
+    });
+    mobileNodes.forEach((btn, i) => btn.addEventListener('click', () => { locked = true; selectNode(i); }));
+    aiCanvas.addEventListener('mouseenter', () => { paused = true; });
+    aiCanvas.addEventListener('mouseleave', () => { paused = false; });
+    if (!reduced) {
+      setInterval(() => { if (!paused && !locked) selectNode((active + 1) % 3); }, 3200);
+    }
+  }
+})();

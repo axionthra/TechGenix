@@ -82,12 +82,34 @@ resource "azurerm_container_app" "main" {
       image  = var.container_image
       cpu    = 0.25
       memory = "0.5Gi"
+
+      # Uses "/" for compatibility with both existing and updated images; switch to "/healthz" after deploying the updated nginx.conf.
+      readiness_probe {
+        transport               = "HTTP"
+        port                    = var.target_port
+        path                    = "/"
+        interval_seconds        = 15
+        timeout                 = 3
+        failure_count_threshold = 3
+      }
+
+      liveness_probe {
+        transport               = "HTTP"
+        port                    = var.target_port
+        path                    = "/"
+        interval_seconds        = 30
+        timeout                 = 3
+        failure_count_threshold = 3
+      }
     }
   }
 
-  # CI/CD pushes new image tags; don't let Terraform roll them back.
+  # CI/CD pushes new image tags and custom domains are bound out-of-band; don't let Terraform revert them.
   lifecycle {
-    ignore_changes = [template[0].container[0].image]
+    ignore_changes = [
+      template[0].container[0].image,
+      ingress[0].custom_domain,
+    ]
   }
 
   # Wait for AcrPull so Azure's image-pull validation doesn't fail before RBAC propagates.

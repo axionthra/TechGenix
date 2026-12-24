@@ -28,9 +28,14 @@ variable "container_image" {
 }
 
 variable "target_port" {
-  description = "Port the container listens on: 3000 for Next.js, 80 for Nginx or the bootstrap hello-world image."
+  description = "Port the container listens on: 80 for Nginx (or the bootstrap hello-world image), 3000 if migrated to Next.js."
   type        = number
-  default     = 3000
+  default     = 80
+
+  validation {
+    condition     = var.target_port >= 1 && var.target_port <= 65535
+    error_message = "target_port must be a valid TCP port between 1 and 65535."
+  }
 }
 
 variable "tags" {

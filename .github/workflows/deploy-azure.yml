@@ -1,0 +1,190 @@
+name: TechGenix CI and Azure deployment
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: techgenix-validate-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check Terraform formatting
+        run: terraform -chdir=infra fmt -check -diff
+      - name: Validate site and run Nginx smoke tests
+        run: |
+          set -euo pipefail
+          docker build -t techgenix-test .
+          docker run --rm techgenix-test nginx -t
+          docker run -d --name site -p 127.0.0.1:8080:80 techgenix-test
+          trap 'docker rm -f site' EXIT
+          curl -fsS --retry 6 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8080/healthz -o /tmp/ready || { docker logs site; exit 1; }
+          for route in / /about /leadership /contact /healthcare /healthcare/platform /healthcare/solutions /healthcare/who-we-serve /healthcare/products /healthcare/products/gateway-agent /healthcare/products/auralane-ai /healthcare/resources/evaluation-guide /healthcare/resources/test-scenarios /healthcare/pricing /healthcare/demo /retail /supply-chain /solutions /services /products /platform /who-we-serve /auralane /credits; do
+            curl -fsS "http://127.0.0.1:8080$route" -o /tmp/served
+            grep -q '<h1' /tmp/served
+            grep -q 'name="viewport"' /tmp/served
+            if grep -Eq '(href|src)="[^"]*\.html' /tmp/served; then exit 1; fi
+          done
+          headers=$(curl -fsSI http://127.0.0.1:8080/)
+          grep -qi '^x-content-type-options: nosniff' <<< "$headers"
+          grep -qi '^referrer-policy: strict-origin-when-cross-origin' <<< "$headers"
+          grep -qi '^x-frame-options: SAMEORIGIN' <<< "$headers"
+          grep -qi '^strict-transport-security:' <<< "$headers"
+          grep -qi '^permissions-policy:' <<< "$headers"
+          grep -qi '^content-security-policy:' <<< "$headers"
+          for pair in index:/ about:/leadership solutions:/auralane credits:/credits; do
+            result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:8080/${pair%:*}.html?legacy=1")
+            test "$result" = "301 http://127.0.0.1:8080${pair#*:}?legacy=1"
+          done
+          for pair in /axionethra:/auralane /home:/ /about/:/about; do
+            result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:8080${pair%:*}?legacy=1")
+            test "$result" = "301 http://127.0.0.1:8080${pair#*:}?legacy=1"
+          done
+          for asset in site-nav.js healthcare.js detail-boot.js theme-boot.js axionethra.css navigation.css home.css auralane.svg auralane.webp; do
+            curl -fsS "http://127.0.0.1:8080/assets/$asset" -o /tmp/served
+            test -s /tmp/served
+          done
+          curl -fsS http://127.0.0.1:8080/robots.txt -o /tmp/served && grep -q 'Sitemap:' /tmp/served
+          curl -fsS http://127.0.0.1:8080/sitemap.xml -o /tmp/served && grep -q 'https://www.auralanesolutions.com/auralane' /tmp/served
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/starter.html)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nonexistent)" = 404
+
+  production:
+    needs: validate
+    if: github.repository == 'cotasrini/TechGenix' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: techgenix-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      APP: ca-techgenix-marketing
+      GROUP: rg-techgenix-marketing
+      REGISTRY: acrtechgenixmarketing
+      IMAGE: acrtechgenixmarketing.azurecr.io/techgenix-web:git-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check if commit is still HEAD of main
+        id: headcheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded commit $GITHUB_SHA (current main is $current)"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and smoke-test production image
+        if: steps.headcheck.outputs.deploy == 'true'
+        run: |
+          set -euo pipefail
+          docker build --pull -t "$IMAGE" .
+          docker run --rm "$IMAGE" nginx -t
+          docker run -d --name prod-smoke -p 127.0.0.1:8081:80 "$IMAGE"
+          trap 'docker rm -f prod-smoke' EXIT
+          curl -fsS --retry 6 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8081/healthz -o /dev/null
+          for route in / /about /leadership /contact /healthcare /healthcare/platform /healthcare/solutions /healthcare/who-we-serve /healthcare/products/gateway-agent /healthcare/pricing /healthcare/demo /retail /supply-chain /solutions /services /products /platform /who-we-serve /auralane /credits; do
+            curl -fsS "http://127.0.0.1:8081$route" -o /tmp/served
+            grep -q '<h1' /tmp/served
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/assets/starter.html)" = 404
+          container=$(docker create "$IMAGE")
+          docker cp "$container:/usr/share/nginx/html/pages" "$RUNNER_TEMP/pages"
+          docker cp "$container:/usr/share/nginx/html/assets/site-nav.js" "$RUNNER_TEMP/site-nav.js"
+          docker rm "$container"
+      - name: Sign in with GitHub OIDC
+        if: steps.headcheck.outputs.deploy == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: dc029188-cfda-40aa-bbd8-d2f2b3cc7683
+          tenant-id: 88c8bef3-28f8-4c2b-8000-0e4acbcf0147
+          subscription-id: 40edc034-6f85-49ce-b2aa-fb31b739c9f5
+      - name: Publish versioned image
+        if: steps.headcheck.outputs.deploy == 'true'
+        run: |
+          az acr login --name "$REGISTRY"
+          docker push "$IMAGE"
+      - name: Deploy only the current main commit
+        if: steps.headcheck.outputs.deploy == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded commit $GITHUB_SHA"
+            exit 0
+          fi
+          previous=$(az containerapp show -n "$APP" -g "$GROUP" --query 'properties.template.containers[0].image' -o tsv)
+          test -n "$previous"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          az containerapp update -n "$APP" -g "$GROUP" --image "$IMAGE" --only-show-errors -o none
+      - name: Check ready revision and public sites
+        if: steps.release.outputs.previous != ''
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          verify() {
+            local state host file
+            state=$(az containerapp show -n "$APP" -g "$GROUP" --query properties -o json) || return 1
+            jq -e --arg image "$IMAGE" '.latestRevisionName == .latestReadyRevisionName and .template.containers[0].image == $image and .provisioningState == "Succeeded"' <<< "$state" >/dev/null || return 1
+            for host in www.tech-genix.us www.auralanesolutions.com; do
+              for route in / /about /leadership /contact /healthcare /healthcare/platform /healthcare/solutions /healthcare/who-we-serve /healthcare/products/gateway-agent /healthcare/pricing /healthcare/demo /retail /supply-chain /solutions /services /products /platform /who-we-serve /auralane /credits; do
+                curl -fsS --max-time 12 "https://$host$route?release=$GITHUB_SHA" -o /tmp/served || return 1
+                local file=${route#/}
+                cmp "$RUNNER_TEMP/pages/${file:-home}.html" /tmp/served || return 1
+              done
+              curl -fsS --max-time 12 "https://$host/assets/site-nav.js?release=$GITHUB_SHA" -o /tmp/served || return 1
+              cmp "$RUNNER_TEMP/site-nav.js" /tmp/served || return 1
+            done
+          }
+          for attempt in {1..20}; do
+            if verify; then
+              echo "Verified $IMAGE on both production domains" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - name: Restore previous image on failed deployment
+        if: failure() && steps.release.outputs.previous != ''
+        env:
+          PREVIOUS: ${{ steps.release.outputs.previous }}
+        run: |
+          set -euo pipefail
+          active=$(az containerapp show -g "$GROUP" -n "$APP" --query 'properties.template.containers[0].image' -o tsv)
+          if [[ "$active" != "$IMAGE" ]]; then
+            echo "Skipping rollback because the deployed image differs from this run."
+            exit 0
+          fi
+          az containerapp update -g "$GROUP" -n "$APP" --image "$PREVIOUS" --only-show-errors -o none
+          for attempt in {1..20}; do
+            if az containerapp show -g "$GROUP" -n "$APP" --query properties -o json | jq -e --arg image "$PREVIOUS" '.latestRevisionName == .latestReadyRevisionName and .template.containers[0].image == $image' >/dev/null; then
+              echo "Rolled back to $PREVIOUS" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Rollback readiness could not be confirmed"
+          exit 1
