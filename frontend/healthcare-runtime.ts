@@ -1,16 +1,25 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Healthcare sub-navigation bar (desktop hover/click + mobile drawer + Escape)
+  // 1. Single sticky Healthcare header (desktop hover/click + mobile drawer + Escape)
   const subnav = document.querySelector<HTMLElement>('.hc-subnav');
   if (subnav) {
     const mobileToggle = subnav.querySelector<HTMLButtonElement>('.hc-sub-tgl');
     const triggers = [...subnav.querySelectorAll<HTMLButtonElement>('.hc-sub-item > button')];
     const allBtns = mobileToggle ? [mobileToggle, ...triggers] : triggers;
-    const desktop = matchMedia('(min-width: 1025px)');
+    const desktop = matchMedia('(min-width: 1181px)');
     let hoverBtn: HTMLButtonElement | null = null;
+    let closeTimer: number | null = null;
+
+    const clearCloseTimer = () => {
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
 
     const closeAll = (except?: Element) => {
+      clearCloseTimer();
       for (const b of allBtns) {
         if (b !== except) b.setAttribute('aria-expanded', 'false');
       }
@@ -23,15 +32,21 @@
       if (!btn) continue;
       item.addEventListener('pointerenter', e => {
         if (!desktop.matches || e.pointerType !== 'mouse') return;
-        closeAll();
+        clearCloseTimer();
+        closeAll(btn);
         btn.setAttribute('aria-expanded', 'true');
         hoverBtn = btn;
       });
       item.addEventListener('pointerleave', e => {
-        if (desktop.matches && e.pointerType === 'mouse' && !item.querySelector('.hc-sub-menu :focus')) {
-          btn.setAttribute('aria-expanded', 'false');
-          if (hoverBtn === btn) hoverBtn = null;
-        }
+        if (!desktop.matches || e.pointerType !== 'mouse') return;
+        clearCloseTimer();
+        closeTimer = window.setTimeout(() => {
+          closeTimer = null;
+          if (!item.matches(':hover') && !item.querySelector('.hc-sub-menu :focus')) {
+            btn.setAttribute('aria-expanded', 'false');
+            if (hoverBtn === btn) hoverBtn = null;
+          }
+        }, 160);
       });
       item.addEventListener('focusout', e => {
         if (e.relatedTarget instanceof Node && !item.contains(e.relatedTarget)) {
@@ -43,7 +58,8 @@
 
     document.addEventListener('click', e => {
       if (!(e.target instanceof Element)) return;
-      const btn = e.target.closest<HTMLButtonElement>('.hc-subnav button');
+      if (e.target.closest('#theme-toggle')) return;
+      const btn = e.target.closest<HTMLButtonElement>('.hc-subnav .hc-sub-tgl, .hc-subnav .hc-sub-item > button');
       if (!btn) {
         if (e.target.closest('.hc-sub-menu')) return;
         return closeAll();

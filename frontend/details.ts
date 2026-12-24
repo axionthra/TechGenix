@@ -1,14 +1,14 @@
 const detailTokens = `<meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="stylesheet" href="/assets/axionethra.css?v=20261224a">
+<link rel="stylesheet" href="/assets/axionethra.css?v=20261224b">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <style>
 :root {
-  --p-bg: var(--bg); --p-surface: var(--bg-2); --p-ink: var(--text); --p-muted: var(--grey);
-  --p-accent: var(--accent); --p-accent-ink: #ffffff; --p-action: var(--accent); --p-action-ink: #ffffff;
-  --p-inv-bg: var(--hub-deep); --p-inv-surface: var(--hub); --p-inv-ink: #ffffff; --p-inv-muted: #94a3b8;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: var(--hub-deep); --p-inv-action: #ffffff; --p-inv-action-ink: var(--hub-deep);
+  --p-bg: #ffffff; --p-surface: #f4f7fb; --p-ink: #0f172a; --p-muted: #5b687c;
+  --p-accent: #3f57d8; --p-accent-ink: #ffffff; --p-action: #3f57d8; --p-action-ink: #ffffff;
+  --p-inv-bg: #151a23; --p-inv-surface: #222833; --p-inv-ink: #ffffff; --p-inv-muted: #94a3b8;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #151a23; --p-inv-action: #ffffff; --p-inv-action-ink: #151a23;
   --font-display: var(--sans);
   --font-text: var(--sans);
   --font-mono: var(--mono);
@@ -17,17 +17,26 @@ const detailTokens = `<meta name="site-kind" content="software">
   --display-tracking-xl: -0.035em;
   --ly-scale: 0.98;
 }
-/* Sticky header (.tg) is in-flow; keep sections auto-height with flex .wrap so .fill frames stretch and content never overlaps at 1280x720 or 200% zoom. */
+html[data-theme="dark"] {
+  --p-bg: #0b111d; --p-surface: #141d2e; --p-ink: #f1f5f9; --p-muted: #94a3b8;
+  --p-accent: #6382ff; --p-accent-ink: #ffffff; --p-action: #6382ff; --p-action-ink: #ffffff;
+  --p-inv-bg: #070b14; --p-inv-surface: #101827; --p-inv-ink: #f8fafc; --p-inv-muted: #94a3b8;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #070b14; --p-inv-action: #ffffff; --p-inv-action-ink: #070b14;
+}
+/* Sticky header (.tg) is in-flow; keep sections auto-height and never collapse .fill flex-basis to 0 so content never overlaps the footer. */
 :where(main > :is(section, .section)) { display: flex; flex-direction: column; }
 main > :is(section, .section) { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 main > :is(section, .section) > :is(.wrap, .container) { flex: 1 0 auto; height: auto; min-height: 0; }
+main > :is(section, .section) > .wrap > .fill { flex: 1 0 auto; min-height: auto; }
 main > :is(.hero, .section--hero) { height: auto; min-height: calc(100svh - 80px); padding-top: var(--hgap); }
-main > .section#demo, main > .section#credits { min-height: auto; padding-block: clamp(48px, 6vw, 96px); }
+main > .section#demo, main > .section#credits { min-height: auto; padding-block: clamp(48px, 6vw, 88px); }
+main > .section#demo .grid { align-items: start; }
+main > .section#demo .card { background: var(--panel); border-color: var(--line); box-shadow: var(--shadow-card); }
 p .link { min-height: auto; display: inline; }
 </style>`;
 
 const contactStyles = `${detailTokens}
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224a">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224b">`;
 
 const creditsStyles = `${detailTokens}
 <style>
@@ -36,7 +45,7 @@ const creditsStyles = `${detailTokens}
   .credits-list ul { margin-top: var(--s-5); padding-left: 1.25rem; display: grid; gap: var(--s-3); }
   .credits-list li a { color: var(--p-action); text-decoration: underline; text-underline-offset: 3px; }
 </style>
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224a">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224b">`;
 
 const leadershipStyles = `${detailTokens}
 <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
@@ -47,7 +56,7 @@ const leadershipStyles = `${detailTokens}
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
 <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224a">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224b">`;
 
 const auralaneStyles = `${detailTokens}
 <link rel="stylesheet" href="/assets/ui/cards.css">
@@ -128,7 +137,7 @@ const auralaneStyles = `${detailTokens}
     #products .ui-code__tab + .ui-code__tab, #products .ui-code__chip { display: none; }
   }
 </style>
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224a">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224b">`;
 
 const detailCoreScripts = `<script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>`;

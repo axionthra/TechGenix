@@ -6,12 +6,13 @@ export interface HealthcarePage {
   content: string;
 }
 
-export const healthcareStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=20261224a">
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224a">`;
+export const healthcareStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=20261224b">
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224b">`;
 
-export const healthcareScripts = `<script src="/assets/healthcare.js?v=20261224a" defer></script>`;
+export const healthcareScripts = `<script src="/assets/healthcare.js?v=20261224b" defer></script>`;
 
-const healthcareSubnavMarkup = `<div class="hc-subnav"><div class="hc-sub-inner"><a class="hc-sub-badge" href="/healthcare"><i aria-hidden="true"></i>Auralane Healthcare</a><button class="hc-sub-tgl" type="button" aria-expanded="false" aria-controls="hc-sub-menu">Healthcare Menu</button><nav class="hc-sub-nav" id="hc-sub-menu" aria-label="Healthcare navigation">
+const healthcareSubnavMarkup = `<header class="hc-subnav"><a class="skip-link" href="#main-content">Skip to main content</a><div class="hc-sub-inner"><a class="hc-sub-brand" href="/" aria-label="AURALANE home">__LOGO__</a><nav class="hc-sub-nav" id="hc-sub-menu" aria-label="Healthcare navigation">
+<div class="hc-sub-item"><a data-hc="home" href="/">Home</a></div>
 <div class="hc-sub-item"><a data-hc="overview" href="/healthcare">Overview</a></div>
 <div class="hc-sub-item"><a data-hc="platform" href="/healthcare/platform">Platform</a></div>
 <div class="hc-sub-item"><a data-hc="solutions" href="/healthcare/solutions">Solutions</a></div>
@@ -34,14 +35,21 @@ const healthcareSubnavMarkup = `<div class="hc-subnav"><div class="hc-sub-inner"
 <a href="/healthcare/resources/guides">Explainers &amp; Guides<span>Practical healthcare integration guides</span></a>
 </div></div>
 <div class="hc-sub-item"><a data-hc="pricing" href="/healthcare/pricing">Pricing</a></div>
-</nav><a class="hc-sub-cta" href="/healthcare/demo">Request Technical Demo</a></div></div>`;
+</nav><div class="hc-sub-actions">__THEME_TOGGLE__<a class="hc-sub-cta" href="/healthcare/demo">Request Technical Demo</a><button class="hc-sub-tgl" type="button" aria-expanded="false" aria-controls="hc-sub-menu">Menu</button></div></div></header>`;
 
-export function renderHealthcareSubnav(path: string): string {
+export function renderHealthcareSubnav(path: string, logoHtml: string, themeToggleHtml: string): string {
   const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return healthcareSubnavMarkup.replace(
-    new RegExp(`(href="${escaped}")`),
-    '$1 aria-current="page"'
-  );
+  return healthcareSubnavMarkup
+    .replace('__LOGO__', logoHtml)
+    .replace('__THEME_TOGGLE__', themeToggleHtml)
+    .replace(
+      new RegExp(`(<div class="hc-sub-item"><a[^>]+href="${escaped}")`),
+      '$1 aria-current="page"'
+    )
+    .replace(
+      new RegExp(`(<div class="hc-sub-menu"[^>]*>[\\s\\S]*?<a href="${escaped}")`),
+      '$1 aria-current="page"'
+    );
 }
 
 export const healthcarePages: HealthcarePage[] = [

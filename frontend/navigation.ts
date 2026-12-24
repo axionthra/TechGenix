@@ -21,7 +21,15 @@
   if (!header || !toggle) return;
   const menuButtons = [...header.querySelectorAll<HTMLButtonElement>('.tgl, .tgitem > button')];
   let hoverOpened: HTMLButtonElement | null = null;
+  let closeTimer: number | null = null;
+  function clearCloseTimer() {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
   function close(except?: Element) {
+    clearCloseTimer();
     for (const button of menuButtons) {
       if (button !== except) button.setAttribute('aria-expanded', 'false');
     }
@@ -33,16 +41,21 @@
     const trigger = item.querySelector<HTMLButtonElement>(':scope > button');
     item.addEventListener('pointerenter', event => {
       if (!desktop.matches || event.pointerType !== 'mouse' || !trigger) return;
-      close();
+      clearCloseTimer();
+      close(trigger);
       trigger.setAttribute('aria-expanded', 'true');
       hoverOpened = trigger;
     });
     item.addEventListener('pointerleave', event => {
-      if (desktop.matches && event.pointerType === 'mouse' &&
-          !item.querySelector('.tgsub :focus')) {
-        trigger?.setAttribute('aria-expanded', 'false');
-        if (hoverOpened === trigger) hoverOpened = null;
-      }
+      if (!desktop.matches || event.pointerType !== 'mouse' || !trigger) return;
+      clearCloseTimer();
+      closeTimer = window.setTimeout(() => {
+        closeTimer = null;
+        if (!item.matches(':hover') && !item.querySelector('.tgsub :focus')) {
+          trigger.setAttribute('aria-expanded', 'false');
+          if (hoverOpened === trigger) hoverOpened = null;
+        }
+      }, 160);
     });
     item.addEventListener('focusout', event => {
       if (event.relatedTarget instanceof Node && !item.contains(event.relatedTarget)) {

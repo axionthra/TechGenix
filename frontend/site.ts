@@ -18,7 +18,7 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224a';
+const ASSET_VER = '20261224b';
 
 const commonHead = `
 <meta charset="utf-8">
@@ -234,7 +234,9 @@ function render(page: Page): string {
     ? 'data-scroll-behavior="smooth"'
     : (page.styles ? 'data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion' : '');
   const canonical = 'https://www.auralanesolutions.com' + page.path;
-  const subnav = page.healthcare ? renderHealthcareSubnav(page.path) : '';
+  const topBar = page.healthcare
+    ? renderHealthcareSubnav(page.path, auralaneLogo(false), themeToggleButton)
+    : header(page.path);
   return `<!doctype html>
 <html lang="en" ${attrs}>
 <head>${commonHead}
@@ -248,8 +250,7 @@ ${page.styles ?? siteStyles}
 ${footerStyles}
 </head>
 <body id="page-start" tabindex="-1">
-${header(page.path)}
-${subnav}
+${topBar}
 <main id="main-content" tabindex="-1">${page.content}</main>
 ${footer}
 ${page.scripts ?? ""}
