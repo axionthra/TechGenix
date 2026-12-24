@@ -6,10 +6,10 @@ export interface HealthcarePage {
   content: string;
 }
 
-export const healthcareStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=20261224c">
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224c">`;
+export const healthcareStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=20261224d">
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224d">`;
 
-export const healthcareScripts = `<script src="/assets/healthcare.js?v=20261224c" defer></script>`;
+export const healthcareScripts = `<script src="/assets/healthcare.js?v=20261224d" defer></script>`;
 
 const healthcareSubnavMarkup = `<header class="hc-subnav"><a class="skip-link" href="#main-content">Skip to main content</a><div class="hc-sub-inner"><a class="hc-sub-brand" href="/" aria-label="AURALANE home">__LOGO__</a><nav class="hc-sub-nav" id="hc-sub-menu" aria-label="Healthcare navigation">
 <div class="hc-sub-item"><a data-hc="home" href="/">Home</a></div>

@@ -18,7 +18,7 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224c';
+const ASSET_VER = '20261224d';
 
 const commonHead = `
 <meta charset="utf-8">

@@ -47,10 +47,10 @@ html[data-theme="dark"] .home-hero-btn{background:linear-gradient(180deg,var(--a
 .sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .sectors article{border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden;background:var(--panel);box-shadow:var(--shadow-card);display:flex;flex-direction:column;transition:transform .28s var(--card-ease),border-color .28s,box-shadow .28s}
 .sectors article:hover{border-color:rgba(var(--accent-rgb),.55);transform:translateY(-3px);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.1),var(--shadow-card-hover)}
-.sectors figure{position:relative;background:radial-gradient(65% 65% at 50% 45%,hsla(0,0%,100%,.42),transparent 72%),linear-gradient(180deg,var(--canvas) 0,var(--canvas-2) 100%);border-bottom:1px solid var(--line);margin:0;display:grid;place-items:center;padding:22px;overflow:hidden}
+.sectors figure{position:relative;background:radial-gradient(65% 65% at 50% 45%,hsla(0,0%,100%,.42),transparent 72%),linear-gradient(180deg,var(--canvas) 0,var(--canvas-2) 100%);border-bottom:1px solid var(--line);margin:0;display:grid;place-items:center;padding:16px 14px;overflow:hidden}
 html[data-theme="dark"] .sectors figure{background:radial-gradient(65% 65% at 50% 45%,rgba(var(--accent-rgb),.14),transparent 72%),linear-gradient(180deg,var(--canvas) 0,var(--canvas-2) 100%)}
 .sectors figure:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--canvas-dot) 1.35px,transparent 1.35px);background-size:20px 20px}
-.sectors svg{position:relative;z-index:1;stroke:none;fill:initial;width:100%;height:clamp(145px,13vw,190px)}
+.sectors svg.sector-viz{position:relative;z-index:1;width:100%;height:auto;max-height:196px;display:block}
 .sectors .copy{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .sectors h2{font-size:22px;line-height:1.25;letter-spacing:-.02em}
 .sectors p{margin:0;color:var(--grey);font-size:14.5px;line-height:1.65}
