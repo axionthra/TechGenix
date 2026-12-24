@@ -18,12 +18,14 @@ interface Page {
   healthcare?: boolean;
 }
 
+const ASSET_VER = '20261224a';
+
 const commonHead = `
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f8fc">
 <meta name="color-scheme" content="light dark">
-<script src="/assets/theme-boot.js"></script>
+<script src="/assets/theme-boot.js?v=${ASSET_VER}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
@@ -38,9 +40,9 @@ const commonHead = `
 <meta property="og:image:height" content="756">
 <meta name="twitter:card" content="summary_large_image">
 `;
-const siteStyles = `<link rel="stylesheet" href="/assets/axionethra.css">
-<link rel="stylesheet" href="/assets/home.css">
-<link rel="stylesheet" href="/assets/navigation.css">`;
+const siteStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=${ASSET_VER}">
+<link rel="stylesheet" href="/assets/home.css?v=${ASSET_VER}">
+<link rel="stylesheet" href="/assets/navigation.css?v=${ASSET_VER}">`;
 const themeToggleButton = `<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light and dark theme"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>`;
 
 function auralaneLogo(compact = false): string {
@@ -253,7 +255,7 @@ ${subnav}
 <main id="main-content" tabindex="-1">${page.content}</main>
 ${footer}
 ${page.scripts ?? ""}
-<script src="/assets/site-nav.js" defer></script>
+<script src="/assets/site-nav.js?v=${ASSET_VER}" defer></script>
 </body></html>`;
 }
 
