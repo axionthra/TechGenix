@@ -1,5 +1,5 @@
 .tg,.tg *{box-sizing:border-box}
-.tg{position:sticky;top:0;z-index:1000;background:rgba(var(--bg-rgb),.88);backdrop-filter:blur(18px) saturate(150%);color:var(--text);border-bottom:1px solid var(--line);font:500 14px/1.4 var(--sans);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.tg{position:sticky;top:0;z-index:1000;background:rgba(var(--bg-rgb),.88);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);color:var(--text);border-bottom:1px solid var(--line);font:500 14px/1.4 var(--sans);transition:background .25s ease,color .25s ease,border-color .25s ease}
 .tg .skip-link,.hc-subnav .skip-link{position:absolute;left:-9999px;top:12px;z-index:1100;background:var(--accent);color:#fff;padding:10px 16px;border-radius:var(--pill);font-size:12.5px;font-weight:600;text-decoration:none}
 .tg .skip-link:focus,.hc-subnav .skip-link:focus{left:16px}
 .tgbar,.tgbrand,#tgmenu,.tgitem,.tgitem>a,.tgitem>button,.tgcta,.tgactions{display:flex;align-items:center}
@@ -20,8 +20,8 @@ html[data-theme="dark"] .al-word{color:#f8fafc}
 .tgitem{position:relative;border-radius:10px;transition:background .18s var(--card-ease),color .18s var(--card-ease)}
 .tgitem>a{height:40px;padding:0 11px;color:var(--text-2);font-weight:500}
 .tgitem>a:not(:only-child){padding-right:2px}
-.tgitem:hover,.tgitem:focus-within,.tgitem:has([aria-current]),.tgitem:has([aria-expanded=true]){background:rgba(var(--accent-rgb),.08);color:var(--accent)}
-.tgitem:hover>a,.tgitem:focus-within>a,.tgitem:has([aria-current])>a,.tgitem:has([aria-expanded=true])>a{color:var(--accent)}
+.tgitem:hover,.tgitem:focus-within,.tgitem.is-open,.tgitem:has([aria-current]),.tgitem:has([aria-expanded=true]){background:rgba(var(--accent-rgb),.08);color:var(--accent)}
+.tgitem:hover>a,.tgitem:focus-within>a,.tgitem.is-open>a,.tgitem:has([aria-current])>a,.tgitem:has([aria-expanded=true])>a{color:var(--accent)}
 .tgitem>button,.tg .tgl{border:0;background:none;cursor:pointer;justify-content:center;height:40px;padding:0 9px 0 4px;color:var(--text-2)}
 .tgitem:hover>button,.tgitem:focus-within>button,.tgitem>button[aria-expanded=true]{color:var(--accent)}
 .tgitem>button svg{width:14px;height:14px;transition:transform .2s var(--card-ease)}
@@ -34,8 +34,8 @@ html[data-theme="dark"] .al-word{color:#f8fafc}
 .tg .theme-toggle .ico-sun,.hc-subnav .theme-toggle .ico-sun{display:none}
 html[data-theme="dark"] .tg .theme-toggle .ico-sun,html[data-theme="dark"] .hc-subnav .theme-toggle .ico-sun{display:block}
 html[data-theme="dark"] .tg .theme-toggle .ico-moon,html[data-theme="dark"] .hc-subnav .theme-toggle .ico-moon{display:none}
-.tgitem:has(>button[aria-expanded=true]):after{content:'';position:absolute;left:-24px;right:-24px;top:100%;height:18px;z-index:1}
-.tgsub{position:absolute;left:50%;top:calc(100% + 10px);width:560px;display:grid;grid-template-columns:225px 1fr;gap:14px;padding:14px;border:1px solid var(--line);background:rgba(var(--bg-rgb),.98);backdrop-filter:blur(24px);border-radius:20px;box-shadow:0 32px 84px -18px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.04);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,6px);transition:opacity .2s var(--card-ease),transform .2s var(--card-ease),visibility .2s;max-height:calc(100dvh - 96px);overflow:auto}
+.tgitem.is-open:after,.tgitem:has(>button[aria-expanded=true]):after{content:'';position:absolute;left:-24px;right:-24px;top:100%;height:18px;z-index:1}
+.tgsub{position:absolute;left:50%;top:calc(100% + 10px);width:560px;display:grid;grid-template-columns:225px 1fr;gap:14px;padding:14px;border:1px solid var(--line);background:rgba(var(--bg-rgb),.98);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:20px;box-shadow:0 32px 84px -18px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.04);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,6px);transition:opacity .2s var(--card-ease),transform .2s var(--card-ease),visibility .2s;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto}
 html[data-theme="dark"] .tgsub{background:var(--panel);box-shadow:0 32px 84px -18px rgba(0,0,0,.65)}
 .tgitem:last-child .tgsub{left:auto;right:-90px;transform:translateY(6px)}
 .tgitem>button[aria-expanded=true]+.tgsub{visibility:visible;pointer-events:auto;opacity:1;transform:translate(-50%,0)}
@@ -62,7 +62,7 @@ body:focus{outline:none}
 .tg .tgl{display:inline-flex;order:3;border:1px solid var(--line-2);background:var(--panel);color:var(--text);padding:0 12px;border-radius:10px;font-size:13px;font-weight:600}
 .tgactions{margin-left:auto;order:2}
 .tg .tgcta{height:38px;padding:0 14px;font-size:12.5px}
-#tgmenu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 18px 16px;max-height:calc(100dvh - 68px);overflow:auto;box-shadow:0 18px 36px rgba(15,23,42,.18)}
+#tgmenu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 18px 16px;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow:auto;box-shadow:0 18px 36px rgba(15,23,42,.18)}
 .tg .tgl[aria-expanded=true]+#tgmenu{display:block}
 .tgitem{flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);border-radius:0}
 .tgitem:first-child{border-top:0}
@@ -72,5 +72,6 @@ body:focus{outline:none}
 .tg .tgitem>button[aria-expanded=true]+.tgsub{display:grid}
 .tginfo{padding:14px}
 }
-@media(max-width:470px){.tg .tgbrand{font-size:18px;gap:4px}.tg .tgcta{font-size:12px;padding:0 10px}.tgbar{gap:6px}.tg .tgl{padding:0 9px}.tg .theme-toggle{width:34px;height:34px}}
+@media(max-width:470px){.tgbar{padding-inline:14px;gap:8px}.al-logo{gap:7px}.al-mark{width:24px;height:27px}.al-word{font-size:14px;letter-spacing:.09em}.tgactions{gap:8px}.tg .tgcta{font-size:12px;padding:0 11px;height:36px}.tg .tgl{padding:0 10px;height:36px}.tg .theme-toggle{width:34px;height:34px}}
+@media(max-width:380px){.tg .tgcta{display:none}}
 @media(prefers-reduced-motion:reduce){.tg *,.tg *:after{transition:none!important}.tgcta:hover{transform:none}}

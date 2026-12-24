@@ -18,10 +18,19 @@
       }
     };
 
+    const setExpanded = (b: HTMLButtonElement, open: boolean) => {
+      b.setAttribute('aria-expanded', String(open));
+      if (b === mobileToggle) {
+        subnav.classList.toggle('is-menu-open', open);
+      } else {
+        b.closest('.hc-sub-item')?.classList.toggle('is-open', open);
+      }
+    };
+
     const closeAll = (except?: Element) => {
       clearCloseTimer();
       for (const b of allBtns) {
-        if (b !== except) b.setAttribute('aria-expanded', 'false');
+        if (b !== except) setExpanded(b, false);
       }
       if (!except || except !== hoverBtn) hoverBtn = null;
     };
@@ -34,7 +43,7 @@
         if (!desktop.matches || e.pointerType !== 'mouse') return;
         clearCloseTimer();
         closeAll(btn);
-        btn.setAttribute('aria-expanded', 'true');
+        setExpanded(btn, true);
         hoverBtn = btn;
       });
       item.addEventListener('pointerleave', e => {
@@ -43,14 +52,14 @@
         closeTimer = window.setTimeout(() => {
           closeTimer = null;
           if (!item.matches(':hover') && !item.querySelector('.hc-sub-menu :focus')) {
-            btn.setAttribute('aria-expanded', 'false');
+            setExpanded(btn, false);
             if (hoverBtn === btn) hoverBtn = null;
           }
         }, 160);
       });
       item.addEventListener('focusout', e => {
         if (e.relatedTarget instanceof Node && !item.contains(e.relatedTarget)) {
-          btn.setAttribute('aria-expanded', 'false');
+          setExpanded(btn, false);
           if (hoverBtn === btn) hoverBtn = null;
         }
       });
@@ -71,10 +80,10 @@
       const opening = btn.getAttribute('aria-expanded') !== 'true';
       if (btn === mobileToggle) {
         closeAll();
-        btn.setAttribute('aria-expanded', String(opening));
+        setExpanded(btn, opening);
       } else {
         closeAll(mobileToggle || undefined);
-        btn.setAttribute('aria-expanded', String(opening));
+        setExpanded(btn, opening);
       }
     });
 
@@ -134,7 +143,7 @@
     const mobileNodes = mobileWrap ? [...mobileWrap.querySelectorAll<HTMLButtonElement>('button.gw-node')] : [];
     const svg = desktopStage?.querySelector<SVGSVGElement>('svg.gw-svg');
     const caption = canvas.querySelector<HTMLElement>('.gw-caption');
-    const captionText = caption?.querySelector<HTMLElement>('span:last-child');
+    const captionStatus = caption?.querySelector<HTMLElement>(':scope > span:first-child');
     if (desktopNodes.length < 4) continue;
 
     let active = 2;
@@ -153,7 +162,12 @@
         if (activePaths[0]) activePaths[0].setAttribute('d', GW_SOURCES[active].path);
         if (pulsePaths[0]) pulsePaths[0].setAttribute('d', GW_SOURCES[active].path);
       }
-      if (captionText) captionText.textContent = GW_SOURCES[active].packet;
+      if (captionStatus) {
+        const dot = captionStatus.querySelector('span');
+        captionStatus.textContent = '';
+        if (dot) captionStatus.appendChild(dot);
+        captionStatus.appendChild(document.createTextNode(GW_SOURCES[active].packet));
+      }
     };
     desktopNodes.forEach((btn, i) => {
       btn.addEventListener('click', () => render(i));

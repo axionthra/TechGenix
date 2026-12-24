@@ -18,12 +18,13 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224b';
+const ASSET_VER = '20261224c';
 
 const commonHead = `
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f8fc">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b111d" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/theme-boot.js?v=${ASSET_VER}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

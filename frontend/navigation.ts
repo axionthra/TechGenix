@@ -28,10 +28,14 @@
       closeTimer = null;
     }
   }
+  function setExpanded(button: HTMLButtonElement, expanded: boolean) {
+    button.setAttribute('aria-expanded', String(expanded));
+    button.closest('.tgitem')?.classList.toggle('is-open', expanded);
+  }
   function close(except?: Element) {
     clearCloseTimer();
     for (const button of menuButtons) {
-      if (button !== except) button.setAttribute('aria-expanded', 'false');
+      if (button !== except) setExpanded(button, false);
     }
     if (!except || except !== hoverOpened) hoverOpened = null;
   }
@@ -43,7 +47,7 @@
       if (!desktop.matches || event.pointerType !== 'mouse' || !trigger) return;
       clearCloseTimer();
       close(trigger);
-      trigger.setAttribute('aria-expanded', 'true');
+      setExpanded(trigger, true);
       hoverOpened = trigger;
     });
     item.addEventListener('pointerleave', event => {
@@ -52,14 +56,14 @@
       closeTimer = window.setTimeout(() => {
         closeTimer = null;
         if (!item.matches(':hover') && !item.querySelector('.tgsub :focus')) {
-          trigger.setAttribute('aria-expanded', 'false');
+          setExpanded(trigger, false);
           if (hoverOpened === trigger) hoverOpened = null;
         }
       }, 160);
     });
     item.addEventListener('focusout', event => {
-      if (event.relatedTarget instanceof Node && !item.contains(event.relatedTarget)) {
-        trigger?.setAttribute('aria-expanded', 'false');
+      if (event.relatedTarget instanceof Node && !item.contains(event.relatedTarget) && trigger) {
+        setExpanded(trigger, false);
         if (hoverOpened === trigger) hoverOpened = null;
       }
     });
@@ -78,7 +82,7 @@
     }
     const opening = button.getAttribute('aria-expanded') !== 'true';
     close(toggle);
-    button.setAttribute('aria-expanded', String(opening));
+    setExpanded(button, opening);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -149,7 +153,7 @@
   };
   function migrateBookmark() {
     const hash = location.hash.slice(1);
-    const destination = location.pathname === '/' && Object.hasOwn(bookmarks, hash)
+    const destination = location.pathname === '/' && Object.prototype.hasOwnProperty.call(bookmarks, hash)
       ? bookmarks[hash]
       : location.pathname === '/auralane' && hash === 'demo' ? '/contact' : null;
     if (!destination) return;
