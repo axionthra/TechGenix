@@ -70,19 +70,18 @@ const footerStyles = `<style>
 .af{background:var(--bg-2);color:var(--text-2);font:400 14.5px/1.6 var(--sans);border:0;border-top:1px solid var(--line)}
 .af-inner{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:28px}
 .af-main,.af nav{display:grid;gap:2.5rem}
-.af-main{grid-template-columns:1.1fr 2.4fr;padding:clamp(42px,5vw,64px) 0 38px}
+.af-main{grid-template-columns:.85fr 2.65fr;padding:clamp(42px,5vw,64px) 0 38px}
 .af nav{align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
 .af a{display:flex;align-items:center;width:fit-content;max-width:100%;color:var(--grey);font:inherit;min-height:34px;text-decoration:none;margin:0;transition:color .18s}
 .af a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .af a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .af .af-logo{display:inline-flex;align-items:center;text-decoration:none}
 .af .af-logo:hover{text-decoration:none}
-.af p{color:var(--grey);font-size:14px;line-height:1.65;max-width:34ch;margin:16px 0}
-.af .af-demo{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;gap:8px}
+.af .af-demo{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;gap:8px;margin-top:16px}
 .af h2{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin:4px 0 12px}
 .af-base{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:18px 0 24px;color:var(--grey);font-size:13px}
 .af-base small{font:inherit;margin-right:auto}
-@media(max-width:1050px){.af-main{grid-template-columns:1fr}.af p{max-width:60ch;margin:12px 0}.af a{min-height:42px}}
+@media(max-width:1050px){.af-main{grid-template-columns:1fr}.af a{min-height:42px}}
 @media(max-width:720px){.af nav{grid-template-columns:repeat(2,minmax(0,1fr))}.af-base small{width:100%}.af h2{margin-bottom:6px}}
 @media(max-width:640px){.af-inner{padding-inline:18px}}
 @media(max-width:360px){.af nav{grid-template-columns:1fr}}
@@ -100,7 +99,6 @@ const footer = `<footer class="af" id="site-footer">
     <div class="af-main">
       <div>
         <a class="af-logo" href="/" aria-label="AURALANE home">${auralaneLogo(true)}</a>
-        <p>We connect clinical systems, modernize retail operations, and help supply chain teams manage inventory and fulfillment.</p>
         <a class="af-demo" href="/contact">Book a demo <span aria-hidden="true">→</span></a>
       </div>
       <nav aria-label="Footer">
