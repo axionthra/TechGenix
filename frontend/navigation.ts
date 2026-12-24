@@ -173,12 +173,12 @@
   const aiCanvas = document.querySelector<HTMLElement>('[data-ai-diagram]');
   if (aiCanvas) {
     const telemetry = [
-      { paths: [0, 4, 5], text: 'Cloud Compute · resilient server infrastructure & elastic scaling operational' },
-      { paths: [1, 4, 5], text: 'Code & APIs · custom application interfaces & systems integration connected' },
-      { paths: [2, 4, 5], text: 'System active · secure cloud compute, AI processing & analytics operational' },
-      { paths: [0, 1, 2, 4, 5], text: 'AI Engine · core orchestration, inference pipelines & workflow routing active' },
-      { paths: [2, 4], text: 'Security & Trust · mTLS encryption, RBAC & audit governance enforced' },
-      { paths: [2, 5], text: 'Analytics & Metrics · real-time performance telemetry & AI insights streaming' },
+      { paths: [0, 4, 5], text: 'Clinical Systems · HL7, FHIR R4 & X12 feeds unified under governed MDM' },
+      { paths: [1, 4, 5], text: 'Store & Orders · modernized retail platforms, checkout & order orchestration' },
+      { paths: [2, 4, 5], text: 'Warehouse & TMS · connected warehouse, transportation & fulfillment networks' },
+      { paths: [0, 1, 2, 4, 5], text: 'Data & AI Core · master data management & data governance keeping data trusted' },
+      { paths: [2, 4], text: 'Cloud & Apps · modern digital platforms replacing legacy enterprise workflows' },
+      { paths: [2, 5], text: 'AI & Analytics · governed, AI-driven analytics built for measurable impact' },
     ];
     const nodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node]')];
     const mobileNodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node-mobile]')];

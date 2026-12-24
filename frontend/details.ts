@@ -1,6 +1,6 @@
 const detailTokens = `<meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="stylesheet" href="/assets/axionethra.css?v=20261224d">
+<link rel="stylesheet" href="/assets/axionethra.css?v=20261224e">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <style>
@@ -36,7 +36,7 @@ p .link { min-height: auto; display: inline; }
 </style>`;
 
 const contactStyles = `${detailTokens}
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224d">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224e">`;
 
 const creditsStyles = `${detailTokens}
 <style>
@@ -45,7 +45,7 @@ const creditsStyles = `${detailTokens}
   .credits-list ul { margin-top: var(--s-5); padding-left: 1.25rem; display: grid; gap: var(--s-3); }
   .credits-list li a { color: var(--p-action); text-decoration: underline; text-underline-offset: 3px; }
 </style>
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224d">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224e">`;
 
 const leadershipStyles = `${detailTokens}
 <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
@@ -56,7 +56,7 @@ const leadershipStyles = `${detailTokens}
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
 <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224d">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224e">`;
 
 const auralaneStyles = `${detailTokens}
 <link rel="stylesheet" href="/assets/ui/cards.css">
@@ -137,7 +137,7 @@ const auralaneStyles = `${detailTokens}
     #products .ui-code__tab + .ui-code__tab, #products .ui-code__chip { display: none; }
   }
 </style>
-<link rel="stylesheet" href="/assets/navigation.css?v=20261224d">`;
+<link rel="stylesheet" href="/assets/navigation.css?v=20261224e">`;
 
 const detailCoreScripts = `<script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>`;

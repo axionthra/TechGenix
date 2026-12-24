@@ -18,7 +18,7 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224d';
+const ASSET_VER = '20261224e';
 
 const commonHead = `
 <meta charset="utf-8">
@@ -118,13 +118,13 @@ const footer = `<footer class="af" id="site-footer">
 </footer>`;
 
 const pages: Page[] = [
-  {path: `/`, title: `AURALANE | Healthcare, Retail &amp; Supply Chain`, description: `At Auralane Solutions, we design and build end-to-end technology solutions across custom application development, cloud infrastructure, enterprise data management, and AI-driven analytics.`,
+  {path: `/`, title: `AURALANE | Healthcare, Retail &amp; Supply Chain`, description: `At Auralane Solutions, we specialize in technology for Healthcare, Retail and Supply Chain—building digital platforms grounded in master data management, data governance, cloud, and AI-driven analytics.`,
    content: `<div id="home" class="view">
 <section class="home-hero" aria-labelledby="industry-heading">
 <div class="wrap home-hero-grid">
 <div class="home-hero-copy">
-<h1 class="sr-only" id="industry-heading">Auralane Solutions — End-to-end technology solutions by industry</h1>
-<p class="home-hero-text">At <strong>Auralane Solutions</strong>, we design and build end-to-end technology solutions across custom application development, cloud infrastructure, enterprise data management, and AI-driven analytics. By pairing deep systems integration with a client-first approach, we help organizations modernize legacy workflows and deploy reliable, cost-effective digital platforms built for measurable impact.</p>
+<h1 class="sr-only" id="industry-heading">Auralane Solutions — Technology for Healthcare, Retail and Supply Chain</h1>
+<p class="home-hero-text">At <strong>Auralane Solutions</strong>, we specialize in technology for Healthcare, Retail and Supply Chain. We build digital platforms, modernize store solutions, and connect warehouse, transportation, order and clinical systems. Underpinning it all is our focus on master data management and data governance, so your teams work from consistent, trusted data. With expertise in application development, cloud and AI-driven analytics, we help you replace legacy workflows with reliable, cost-effective solutions built for measurable impact.</p>
 <a class="home-hero-btn" href="#industries">Explore our industries <span aria-hidden="true">↓</span></a>
 </div>
 <div class="home-hero-art">
