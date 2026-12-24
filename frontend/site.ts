@@ -18,14 +18,13 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224e';
+const ASSET_VER = '20261224f';
 
 const commonHead = `
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b111d" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b111d">
+<meta name="color-scheme" content="dark light">
 <script src="/assets/theme-boot.js?v=${ASSET_VER}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +43,7 @@ const commonHead = `
 const siteStyles = `<link rel="stylesheet" href="/assets/axionethra.css?v=${ASSET_VER}">
 <link rel="stylesheet" href="/assets/home.css?v=${ASSET_VER}">
 <link rel="stylesheet" href="/assets/navigation.css?v=${ASSET_VER}">`;
-const themeToggleButton = `<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light and dark theme"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>`;
+const themeToggleButton = `<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true" title="Toggle light and dark theme"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>`;
 
 function auralaneLogo(compact = false): string {
   const w = compact ? 26 : 30;
@@ -239,7 +238,7 @@ function render(page: Page): string {
     ? renderHealthcareSubnav(page.path, auralaneLogo(false), themeToggleButton)
     : header(page.path);
   return `<!doctype html>
-<html lang="en" ${attrs}>
+<html lang="en" data-theme="dark"${attrs ? ' ' + attrs : ''}>
 <head>${commonHead}
 <title>${page.title}</title>
 <meta name="description" content="${page.description}">

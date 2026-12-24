@@ -1,5 +1,5 @@
 (() => {
-  // Light / Dark theme switcher (shared across all routes, persisted under axion-theme-v2).
+  // Light / Dark theme switcher (shared across all routes, dark default, persisted under axion-theme-v3).
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     const applyTheme = (theme: 'light' | 'dark') => {
@@ -7,12 +7,12 @@
       themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
       themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     };
-    const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const initial = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     applyTheme(initial);
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      try { localStorage.setItem('axion-theme-v2', next); } catch {}
+      try { localStorage.setItem('axion-theme-v3', next); } catch {}
     });
   }
 
