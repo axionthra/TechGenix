@@ -1,6 +1,7 @@
 import { hospital, store, warehouse } from "./illustrations";
 import { AiEngineDiagram } from "./ai-engine-diagram";
 import { details } from "./details";
+import { verticalPages } from "./vertical-pages";
 import {
   healthcarePages,
   healthcareStyles,
@@ -18,7 +19,7 @@ interface Page {
   healthcare?: boolean;
 }
 
-const ASSET_VER = '20261224f';
+const ASSET_VER = '20261224g';
 
 const commonHead = `
 <meta charset="utf-8">
@@ -156,62 +157,7 @@ ${AiEngineDiagram}
 </div></article>
 </div></section></div>
 `},
-  {path: `/retail`, title: `Retail | AURALANE`, description: `We help retailers manage orders, store checkout and inventory across online and in-store sales.`,
-   content: `<section id="retail" class="view practice">
-<div class="sky"><div class="wrap intro"><a class="back-link" href="/#industries"><span aria-hidden="true">←</span> All industries</a>
-<p class="label">AURALANE</p><h1>Retail</h1><p class="lead">We help retailers manage orders, store checkout and inventory across online and in-store sales.</p>
-</div></div>
-<div class="wrap entries"><section class="entry"><h2>Order management</h2><p>Use inventory availability and fulfillment rules to select a store for each online order.</p></section><section class="entry"><h2>Store operations</h2><p>Give associates the order and payment details they need for checkout, pickup and ship-from-store orders.</p></section><section class="entry"><h2>Merchandise planning</h2><p>Use sales forecasts to plan inventory and replenishment for each store.</p></section><section class="entry"><h2>Technology stack</h2><div><p>Manhattan ActiveOrder and ActiveStore</p><p>Blue Yonder Order Management and Retail Planning</p></div></section></div></section>
-`},
-  {path: `/supply-chain`, title: `Supply Chain | AURALANE`, description: `We help distribution and logistics teams manage warehouse operations, plan transportation and coordinate shipments.`,
-   content: `<section id="supply-chain" class="view practice">
-<div class="sky"><div class="wrap intro"><a class="back-link" href="/#industries"><span aria-hidden="true">←</span> All industries</a>
-<p class="label">AURALANE</p><h1>Supply Chain</h1><p class="lead">We help distribution and logistics teams manage warehouse operations, plan transportation and coordinate shipments.</p>
-</div></div>
-<div class="wrap entries"><section class="entry"><h2>Warehouse management</h2><p>Coordinate receiving, putaway, picking and packing so each shipment is ready for dispatch.</p></section><section class="entry"><h2>Transportation planning</h2><p>Group shipments into loads and plan routes around carrier capacity and delivery windows.</p></section><section class="entry"><h2>Shipping and dispatch</h2><p>Pass shipment details from the warehouse to the transportation system and track carrier pickup.</p></section><section class="entry"><h2>Technology stack</h2><div><p>Manhattan ActiveWarehouse and ActiveTransportation</p><p>Blue Yonder Warehouse Management and Transportation Management</p></div></section></div></section>
-`},
-  {path: `/about`, title: `About Us | AURALANE`, description: `We build healthcare software and implement retail and supply chain systems. Our work starts with the handoffs between teams, from a lab sending a result to a store receiving an order.`,
-   content: `<section class="view" id="about-us"><div class="sky"><div class="wrap intro"><p class="label">About Us</p><h1>About AURALANE</h1><p class="lead">We build healthcare software and implement retail and supply chain systems. Our work starts with the handoffs between teams, from a lab sending a result to a store receiving an order.</p></div></div><div class="wrap entries">
-<section id="software" class="entry"><h2>Software development</h2><div><p>We develop Auralane software to help healthcare teams exchange clinical and financial data and investigate delivery failures.</p><a href="/healthcare">Explore Auralane Healthcare <span aria-hidden="true">→</span></a></div></section>
-<section id="implementation" class="entry"><h2>Platform implementation</h2><div><p>We help retail and logistics teams configure Manhattan Active and Blue Yonder around the way their stores and distribution centers operate.</p><a href="/services">View services <span aria-hidden="true">→</span></a></div></section>
-<section id="leadership" class="entry"><h2>Leadership</h2><div><p>Srinivasan Cota leads technology programs across merchandising, stores and supply chain, with experience in cloud migration and analytics.</p><a href="/leadership">Read the leadership profile <span aria-hidden="true">→</span></a></div></section></div></section>
-`},
-  {path: `/solutions`, title: `Solutions | AURALANE`, description: `Explore the software we develop for healthcare and the systems we implement for retail and logistics.`,
-   content: `<section class="view" id="solutions"><div class="sky"><div class="wrap intro"><p class="label">Solutions</p><h1>Solutions by business need</h1><p class="lead">Explore the software we develop for healthcare and the systems we implement for retail and logistics.</p></div></div><div class="wrap entries">
-<section id="health-data" class="entry"><h2>Healthcare data exchange</h2><div><p>Move a lab result from a hospital interface to a receiving application. Auralane checks the sender, maps HL7 messages and tracks delivery.</p><a href="/healthcare/solutions">Healthcare Solutions <span aria-hidden="true">→</span></a></div></section>
-<section id="claims" class="entry"><h2>Claims and payments</h2><div><p>Check eligibility, review claims before submission and investigate denials using X12 transactions and payer responses.</p><a href="/healthcare/products/revenue-intelligence">Auralane Revenue Intelligence <span aria-hidden="true">→</span></a></div></section>
-<section id="commerce" class="entry"><h2>Omnichannel retail</h2><div><p>Connect online orders with store inventory, pickup and shipping. Give store teams the order details they need to fulfill each purchase.</p><a href="/services#manhattan">Manhattan Active services <span aria-hidden="true">→</span></a></div></section>
-<section id="logistics" class="entry"><h2>Warehouse and transportation</h2><div><p>Coordinate picking, packing and shipping so warehouse teams can hand orders to carriers with the right shipment details.</p><a href="/services#blue-yonder">Blue Yonder services <span aria-hidden="true">→</span></a></div></section>
-<section id="planning" class="entry"><h2>Retail planning</h2><div><p>Connect demand forecasts with inventory and replenishment plans across stores and distribution centers.</p><a href="/who-we-serve#retailers">See who uses it <span aria-hidden="true">→</span></a></div></section></div></section>
-`},
-  {path: `/services`, title: `Services | AURALANE`, description: `Choose a service based on the systems you use and the work your team needs to complete.`,
-   content: `<section class="view" id="our-services"><div class="sky"><div class="wrap intro"><p class="label">Services</p><h1>Implementation and integration services</h1><p class="lead">Choose a service based on the systems you use and the work your team needs to complete.</p></div></div><div class="wrap entries">
-<section id="interfaces" class="entry"><h2>Healthcare interface integration</h2><div><p>Connect hospital and lab systems using HL7 v2 over MLLP, X12 EDI, FHIR R4 and SFTP. Map incoming fields and check delivery with sample messages.</p><a href="/healthcare">Auralane Healthcare <span aria-hidden="true">→</span></a></div></section>
-<section id="azure" class="entry"><h2>Azure integration</h2><div><p>Configure gateway delivery to Azure Service Bus, Blob Storage or both. Set up sender validation and test what happens when a connection drops.</p><a href="/healthcare/platform">Explore the Healthcare Platform <span aria-hidden="true">→</span></a></div></section>
-<section id="manhattan" class="entry"><h2>Manhattan Active implementation</h2><div><p>Configure order, store, warehouse and transportation workflows, including pickup and ship-from-store.</p><a href="/solutions#commerce">Retail solutions <span aria-hidden="true">→</span></a></div></section>
-<section id="blue-yonder" class="entry"><h2>Blue Yonder implementation</h2><div><p>Implement retail planning, order management, warehousing and transportation workflows. Connect Blue Yonder with existing Manhattan Active systems.</p><a href="/solutions#logistics">Supply chain solutions <span aria-hidden="true">→</span></a></div></section></div></section>
-`},
-  {path: `/products`, title: `Products | AURALANE`, description: `Five products help healthcare teams move messages, monitor delivery and review claims.`,
-   content: `<section class="view" id="our-products"><div class="sky"><div class="wrap intro"><p class="label">Products</p><h1>Auralane products</h1><p class="lead">Five products help healthcare teams move messages, monitor delivery and review claims.</p></div></div><div class="wrap entries">
-<section id="gateway" class="entry"><h2>Auralane Healthcare Gateway</h2><div><p>Receive HL7, X12, files and API requests inside your network. Queue messages locally during outages.</p><a href="/healthcare/products/gateway-agent">Explore Healthcare Gateway <span aria-hidden="true">→</span></a></div></section>
-<section id="exchange" class="entry"><h2>Integration &amp; Exchange</h2><div><p>Parse incoming data, map it to a common JSON structure or FHIR R4 and route it to the receiving system.</p><a href="/healthcare/products/integration-engine">Explore Integration &amp; Exchange <span aria-hidden="true">→</span></a></div></section>
-<section id="monitor" class="entry"><h2>Operations &amp; Monitoring</h2><div><p>Follow a message through processing, inspect failed deliveries and retry messages after correcting the issue.</p><a href="/healthcare/products/monitoring">Explore Operations &amp; Monitoring <span aria-hidden="true">→</span></a></div></section>
-<section id="revenue" class="entry"><h2>Auralane Revenue Intelligence</h2><div><p>Review eligibility, claim quality, denials and payment discrepancies by payer.</p><a href="/healthcare/products/revenue-intelligence">Explore Revenue Intelligence <span aria-hidden="true">→</span></a></div></section>
-<section id="ai" class="entry"><h2>Auralane AI</h2><div><p>Investigate exceptions, summarize message history and recommend next steps. Actions that change data require approval.</p><a href="/healthcare/products/auralane-ai">Explore Auralane AI <span aria-hidden="true">→</span></a></div></section></div></section>
-`},
-  {path: `/platform`, title: `Platform | AURALANE`, description: `Follow a healthcare message from the source network to the cloud and see how an operator handles an exception.`,
-   content: `<section class="view" id="our-platform"><div class="sky"><div class="wrap intro"><p class="label">Platform</p><h1>Inside the Auralane platform</h1><p class="lead">Follow a healthcare message from the source network to the cloud and see how an operator handles an exception.</p></div></div><div class="wrap entries">
-<section id="intake" class="entry"><h2>01 Receive and validate</h2><div><p>The Windows gateway checks sender identity and message fields. A local queue holds messages until Azure accepts them.</p><a href="/healthcare/products/gateway-agent">Auralane Healthcare Gateway <span aria-hidden="true">→</span></a></div></section>
-<section id="routing" class="entry"><h2>02 Deliver and route</h2><div><p>Send messages to Azure Service Bus or Blob Storage. Integration &amp; Exchange maps fields and routes the data to the intended application.</p><a href="/healthcare/products/integration-engine">Integration &amp; Exchange <span aria-hidden="true">→</span></a></div></section>
-<section id="review" class="entry"><h2>03 Trace and resolve</h2><div><p>Operators can inspect message history, investigate errors and approve corrective actions before retrying delivery.</p><a href="/healthcare/platform">Explore full Healthcare Platform <span aria-hidden="true">→</span></a></div></section></div></section>
-`},
-  {path: `/who-we-serve`, title: `Who We Serve | AURALANE`, description: `Find the systems and services that fit your organization and the people who use them.`,
-   content: `<section class="view" id="who-we-serve"><div class="sky"><div class="wrap intro"><p class="label">Who We Serve</p><h1>Who we serve</h1><p class="lead">Find the systems and services that fit your organization and the people who use them.</p></div></div><div class="wrap entries">
-<section id="hospitals" class="entry"><h2>Hospitals and health systems</h2><div><p>Interface teams connect EHRs and departmental systems using HL7 v2, MLLP and FHIR R4.</p><a href="/healthcare/industries/hospitals">Hospitals &amp; Health Systems <span aria-hidden="true">→</span></a></div></section>
-<section id="labs" class="entry"><h2>Laboratories and health tech vendors</h2><div><p>Lab and software integration teams exchange orders and results with hospital partners and trace delivery across interfaces.</p><a href="/healthcare/industries/laboratories">Laboratories &amp; Vendors <span aria-hidden="true">→</span></a></div></section>
-<section id="billing" class="entry"><h2>Revenue cycle teams</h2><div><p>Billing teams use X12 eligibility, claim and remittance data to investigate denials and payment discrepancies.</p><a href="/healthcare/products/revenue-intelligence">Auralane Revenue Intelligence <span aria-hidden="true">→</span></a></div></section>
-<section id="retailers" class="entry"><h2>Retailers and store teams</h2><div><p>Merchants, planners and store teams use Manhattan Active and Blue Yonder to coordinate inventory, checkout and fulfillment.</p><a href="/solutions#commerce">Omnichannel retail <span aria-hidden="true">→</span></a></div></section>
-<section id="distribution" class="entry"><h2>Distributors and logistics teams</h2><div><p>Warehouse and transportation teams connect picking, packing and carrier workflows across Manhattan Active and Blue Yonder.</p><a href="/solutions#logistics">Warehouse and transportation <span aria-hidden="true">→</span></a></div></section></div></section>`},
+  ...verticalPages,
   ...details,
   ...healthcarePages.map(page => ({
     ...page,
@@ -230,15 +176,12 @@ function header(path: string): string {
 }
 
 function render(page: Page): string {
-  const attrs = page.healthcare
-    ? 'data-scroll-behavior="smooth"'
-    : (page.styles ? 'data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion' : '');
   const canonical = 'https://www.auralanesolutions.com' + page.path;
   const topBar = page.healthcare
     ? renderHealthcareSubnav(page.path, auralaneLogo(false), themeToggleButton)
     : header(page.path);
   return `<!doctype html>
-<html lang="en" data-theme="dark"${attrs ? ' ' + attrs : ''}>
+<html lang="en" data-theme="dark" data-scroll-behavior="smooth">
 <head>${commonHead}
 <title>${page.title}</title>
 <meta name="description" content="${page.description}">

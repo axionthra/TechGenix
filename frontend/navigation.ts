@@ -169,17 +169,37 @@
   migrateBookmark();
   window.addEventListener('hashchange', migrateBookmark);
 
-  // Interactive 6-node AiEngineDiagram (.home-ai-canvas)
-  const aiCanvas = document.querySelector<HTMLElement>('[data-ai-diagram]');
-  if (aiCanvas) {
-    const telemetry = [
+  // Interactive 6-node architecture diagrams (.home-ai-canvas) across /, /retail, and /supply-chain
+  const diagramTelemetry: Record<string, Array<{ paths: number[]; text: string }>> = {
+    home: [
       { paths: [0, 4, 5], text: 'Clinical Systems · HL7, FHIR R4 & X12 feeds unified under governed MDM' },
       { paths: [1, 4, 5], text: 'Store & Orders · modernized retail platforms, checkout & order orchestration' },
       { paths: [2, 4, 5], text: 'Warehouse & TMS · connected warehouse, transportation & fulfillment networks' },
       { paths: [0, 1, 2, 4, 5], text: 'Data & AI Core · master data management & data governance keeping data trusted' },
       { paths: [2, 4], text: 'Cloud & Apps · modern digital platforms replacing legacy enterprise workflows' },
       { paths: [2, 5], text: 'AI & Analytics · governed, AI-driven analytics built for measurable impact' },
-    ];
+    ],
+    retail: [
+      { paths: [0, 4, 5], text: 'Digital Commerce · real-time ATP inventory & omnichannel promise dates active' },
+      { paths: [1, 4, 5], text: 'Store POS · Manhattan ActiveStore checkout, returns & mobile associate workflows' },
+      { paths: [2, 4, 5], text: 'Catalog & MDM · governed SKU, store & pricing golden records synchronized' },
+      { paths: [0, 1, 2, 4, 5], text: 'OMS Core · ActiveOrder & Blue Yonder routing every online and store order' },
+      { paths: [2, 4], text: 'Store Fulfill · BOPIS, curbside pickup & ship-from-store execution active' },
+      { paths: [2, 5], text: 'Demand AI · forecasting, allocation & automated store replenishment streaming' },
+    ],
+    'supply-chain': [
+      { paths: [0, 4, 5], text: 'Inbound & ASN · dock scheduling, receiving & slotting verified in real time' },
+      { paths: [1, 4, 5], text: 'Warehouse Ops · Manhattan ActiveWarehouse & Blue Yonder wave picking active' },
+      { paths: [2, 4, 5], text: 'Order Allocation · facility, SKU & inventory master data synchronized cleanly' },
+      { paths: [0, 1, 2, 4, 5], text: 'WMS / TMS Core · unified warehouse execution & transportation optimization' },
+      { paths: [2, 4], text: 'Carrier & Fleet · load consolidation, tendering & EDI 204/214 status active' },
+      { paths: [2, 5], text: 'Live Dispatch · yard tracking, dock-to-delivery telemetry & AI exception alerts' },
+    ],
+  };
+
+  for (const aiCanvas of document.querySelectorAll<HTMLElement>('[data-ai-diagram]')) {
+    const key = aiCanvas.getAttribute('data-ai-diagram') || 'home';
+    const telemetry = diagramTelemetry[key] || diagramTelemetry.home;
     const nodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node]')];
     const mobileNodes = [...aiCanvas.querySelectorAll<HTMLButtonElement>('[data-ai-node-mobile]')];
     const pathEls = [...aiCanvas.querySelectorAll<SVGPathElement>('[data-ai-path]')];
@@ -223,5 +243,30 @@
     if (!reduced) {
       setInterval(() => { if (!paused && !locked) selectNode((active + 1) % 3); }, 3200);
     }
+  }
+
+  // Accessible client-side validation for /contact demo form
+  const contactForm = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (contactForm) {
+    const statusEl = contactForm.querySelector<HTMLElement>('[data-form-status]');
+    contactForm.addEventListener('submit', event => {
+      let firstInvalid: HTMLElement | null = null;
+      for (const field of contactForm.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')) {
+        const val = field.value.trim();
+        const ok = field.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) : val.length > 0;
+        field.setAttribute('aria-invalid', String(!ok));
+        const errId = field.getAttribute('aria-describedby');
+        const errEl = errId ? document.getElementById(errId) : null;
+        if (errEl) errEl.hidden = ok;
+        if (!ok && !firstInvalid) firstInvalid = field;
+      }
+      if (firstInvalid) {
+        event.preventDefault();
+        if (statusEl) statusEl.textContent = '';
+        firstInvalid.focus();
+      } else if (statusEl) {
+        statusEl.textContent = 'Opening your email client to send your demo request to info@auralanesolutions.com…';
+      }
+    });
   }
 })();
